@@ -42,3 +42,6 @@ Live forecasts are saved before tipoff, and the commit history of `data/` shows 
 ## AI use
 
 AI coding tools (Claude) helped build the data collection, analysis scripts and editing. The research question, model decisions, interpretation and writing are the author's, and each is recorded in `journal/`.
+
+## Past seasons
+`data/history/` holds 2023-24, 2024-25 and 2025-26 (opening + closing lines, pre-game records, model forecast, result), rebuilt with Edge Desk's backfill script. `node analysis/history.js` scores every season and checks heavy favourites.
