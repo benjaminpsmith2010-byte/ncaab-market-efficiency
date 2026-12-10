@@ -1,0 +1,44 @@
+# Does a record-based model know anything the betting market doesn't?
+
+**Ben Smith, Georgetown Prep.** Men's college basketball (NCAA Division I), 2026-27 season.
+
+## Question
+
+Does a forecast built only from each team's win-loss record add information beyond the closing betting line? If blending the model into the market's price lowers forecast error on games the model was never fit to, the model carries information the market didn't price in. If it doesn't, that's evidence the closing line already reflects everything the model knows.
+
+The project was suggested by Prof. Rick Borghesi (University of South Florida), building on Borghesi & Dare (2009).
+
+## What's here
+
+| folder | contents |
+|---|---|
+| `data/` | the data, copied twice a day from the collector in [Edge Desk](https://github.com/benjaminpsmith2010-byte/Edge-Desk). Column guide: `data/README.md` |
+| `analysis/` | `score.js` (the main test), `calibration.js` (market calibration). Plain Node, no installs |
+| `prereg/` | the pre-registration: the exact model, test and hypotheses, committed before the test period starts |
+| `paper/` | the paper (LaTeX) |
+| `journal/` | dated research journal: what was done, decided and why |
+
+## Run it
+
+```
+node analysis/score.js        # main test
+node analysis/calibration.js  # market calibration table
+```
+
+## Timeline
+
+| date | milestone |
+|---|---|
+| Dec 2026 | data collection running; backfill of Nov 1 – Dec 8 games |
+| Feb 14, 2027 | model v2 frozen, pre-registration committed |
+| Feb 15 – early Apr 2027 | test period (games v2 has never seen) |
+| May 4, 2027 | full draft |
+| Jun 30, 2027 | final paper |
+
+## How the data were made
+
+Live forecasts are saved before tipoff, and the commit history of `data/` shows when. Backfilled games (Nov 1 – Dec 8) were rebuilt afterward from ESPN results and DraftKings closing lines, and are kept separate (`source = backfill`).
+
+## AI use
+
+AI coding tools (Claude) helped build the data collection, analysis scripts and editing. The research question, model decisions, interpretation and writing are the author's, and each is recorded in `journal/`.

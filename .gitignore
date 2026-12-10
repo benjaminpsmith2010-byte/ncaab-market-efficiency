@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.pdf

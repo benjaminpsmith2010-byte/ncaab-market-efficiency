@@ -1,0 +1,56 @@
+% Draft paper. Format follows the Wharton Sports Analytics Journal guidelines:
+% double-spaced, single column, page and continuous line numbers, no footnotes,
+% APA-style references, abstract under 250 words.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}\doublespacing
+\usepackage{lineno}\linenumbers
+\usepackage{amsmath,graphicx,booktabs}
+\usepackage[natbibapa]{apacite}
+\usepackage{hyperref}
+
+\title{Does a Record-Based Model Add Information Beyond the Closing Line? Evidence from NCAA Men's Basketball}
+\author{Benjamin Smith\\Georgetown Preparatory School}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+% Under 250 words. Written last (Apr 28 -- May 4).
+\end{abstract}
+
+\section{Introduction}
+% Feb 15--21. The question, why market efficiency matters, what this paper does, the main finding.
+
+\section{Related Work}
+% Feb 22--28. Betting-market efficiency, forecast evaluation, \citet{borghesi2009}, \citet{wolfers2006}.
+
+\section{Data}
+% Mar 1--7. Sources, sample, how forecasts were timestamped, backfill vs. live, limits (see data/README.md).
+
+\section{Methods}
+% Mar 8--14. Removing the vig, the model, the blend, Brier score and log loss, the paired test.
+The market's probability that the home team wins comes from the two moneylines, converted to decimal odds $d_a$ and $d_h$, with the bookmaker's margin removed proportionally:
+\begin{equation}
+p^{\text{mkt}}_h = \frac{1/d_h}{1/d_a + 1/d_h}.
+\end{equation}
+A forecast $p_i$ for game $i$ with outcome $y_i \in \{0,1\}$ is scored with the Brier score
+\begin{equation}
+B = \frac{1}{N}\sum_{i=1}^{N}(p_i - y_i)^2.
+\end{equation}
+
+\section{Results}
+% Apr 14--20.
+
+\section{Discussion}
+% Apr 21--27.
+
+\section{Conclusion}
+
+\section*{Acknowledgments}
+% Prof. Rick Borghesi for suggesting the project. AI tools used, and for what.
+
+\bibliographystyle{apacite}
+\bibliography{references}
+\end{document}

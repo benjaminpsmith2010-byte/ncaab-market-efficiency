@@ -1,0 +1,33 @@
+name: sync data from Edge Desk
+
+on:
+  schedule:
+    - cron: '47 12 * * *'   # after Edge Desk's 6:17 am ET refresh
+    - cron: '47 22 * * *'   # after the 4:17 pm ET refresh
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: copy data
+        run: |
+          base=https://raw.githubusercontent.com/benjaminpsmith2010-byte/Edge-Desk/main/data
+          for f in forecast-log.csv snapshots.csv backfill.csv README.md; do
+            curl -fsSL "$base/$f" -o "data/$f.new" && mv "data/$f.new" "data/$f" || echo "could not fetch $f, keeping the old copy"
+          done
+      - run: node analysis/score.js
+      - name: commit
+        run: |
+          git add data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git config user.name "research-bot"
+          git config user.email "research-bot@users.noreply.github.com"
+          git commit -m "data sync $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push
