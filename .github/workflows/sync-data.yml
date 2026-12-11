@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   sync:
@@ -31,3 +32,11 @@ jobs:
           git config user.email "research-bot@users.noreply.github.com"
           git commit -m "data sync $(date -u +%Y-%m-%dT%H:%MZ)"
           git push
+      - name: open an issue if the sync failed
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" \
+            --title "Data sync failed $(date -u +%Y-%m-%d\ %H:%MZ)" \
+            --body "Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
