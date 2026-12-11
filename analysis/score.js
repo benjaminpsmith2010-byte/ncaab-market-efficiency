@@ -32,7 +32,7 @@ function report(name, s) {
   if (s.n < 2) return console.log('  not enough games yet');
   console.log(`  Brier     market ${f(s.market)}   model ${f(s.model)}   blend ${f(s.blend)}`);
   console.log(`  log loss  market ${f(s.llMarket)}   model ${f(s.llModel)}   blend ${f(s.llBlend)}`);
-  console.log(`  blend minus market, per game: ${f(s.gain)} (95% CI ${f(s.lo)} to ${f(s.hi)}, t = ${s.t.toFixed(2)})`);
+  console.log(`  gain from blending (market error − blend error, negative = blend worse): ${f(s.gain)} (95% CI ${f(s.lo)} to ${f(s.hi)}, t = ${s.t.toFixed(2)})`);
   console.log(`  best market weight in hindsight: ${s.bestW}`);
 }
 
