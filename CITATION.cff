@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this data or code, please cite it as below."
+title: "NCAA Men's Basketball Market Efficiency: closing lines, opening lines and model forecasts, 2023-24 to present"
+authors:
+  - family-names: Smith
+    given-names: Ben
+type: dataset
+repository-code: "https://github.com/benjaminpsmith2010-byte/ncaab-market-efficiency"
+url: "https://bensmith-edgedesk.vercel.app/#research"
+date-released: 2026-12-10
+keywords: [market efficiency, betting markets, forecasting, Brier score, NCAA basketball, favorite-longshot bias]
+license: CC-BY-4.0
