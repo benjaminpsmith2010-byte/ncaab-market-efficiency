@@ -45,3 +45,6 @@ AI coding tools (Claude) helped build the data collection, analysis scripts and 
 
 ## Past seasons
 `data/history/` holds 2023-24, 2024-25 and 2025-26 (opening + closing lines, pre-game records, model forecast, result), rebuilt with Edge Desk's backfill script. `node analysis/history.js` scores every season and checks heavy favourites.
+
+## Building V2
+`node analysis/model-lab.js` scores candidate models (V1, scoring margin, margin adjusted for opponents, Elo with margin of victory) on the training seasons 2023-24 and 2024-25 only. Ratings use only games from earlier days. The 2025-26 holdout runs only with `--holdout`, and every run is logged in `journal/holdout-log.md`.
