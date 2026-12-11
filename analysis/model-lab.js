@@ -46,6 +46,13 @@ const MODELS = {
   // V1, exactly as logged
   v1: () => games => new Map(games.map(g => [g.game_id, g.p_model_home])),
 
+  // V1's record model with chosen settings (k phantom games at .500, home edge h in log-odds)
+  record: ({ k, h }) => games => new Map(games.map(g => {
+    const rec = x => String(x || '0-0').split('-').map(Number), [hw, hl] = rec(g.home_record), [aw, al] = rec(g.away_record);
+    const rh = (hw + k / 2) / (hw + hl + k), ra = (aw + k / 2) / (aw + al + k);
+    return [g.game_id, logistic(logit(rh) - logit(ra) + homeAdj(g, h))];
+  })),
+
   // average scoring margin, pulled toward 0 with k phantom games, scaled to a probability
   margin: ({ k, scale, home }) => games => {
     const T = {}; const t = id => T[id] || (T[id] = { n: 0, m: 0 });
@@ -81,42 +88,69 @@ const MODELS = {
   },
 };
 
+// the record model's k and h are FIT on the training seasons (grid search below), never on the holdout
+const RECORD_GRID = [2, 3, 4, 5, 6, 8, 10, 12, 15, 20].flatMap(k => Array.from({ length: 21 }, (_, i) => ({ k, h: Math.round(i * 5) / 100 })));
 const GRID = [
   ['v1', {}],
+  ['record', 'fit'],
   ...[3, 5, 10].flatMap(k => [8, 11].map(scale => ['margin', { k, scale, home: 3 }])),
   ...[3, 5].flatMap(k => [8, 11].map(scale => ['sos', { k, scale, home: 3 }])),
   ...[20, 32].flatMap(K => [false, true].map(mov => ['elo', { K, home: 70, mov }])),
 ];
 
 // ---- scoring ----
-function evaluate(files) {
+function load(files) {
+  const out = [];
+  for (const f of files) out.push(readCSV(f).filter(g => g.home_score != null && g.away_score != null && g.home_win != null)
+    .sort((a, b) => a.tipoff_utc.localeCompare(b.tipoff_utc)));
+  return out;
+}
+const clip = p => Math.min(0.995, Math.max(0.005, p));
+// rows = games with a usable closing line; preds[j] = model j's forecast
+function rowsFor(seasons, grid) {
   const rows = [];
-  for (const f of files) {
-    const games = readCSV(f).filter(g => g.home_score != null && g.away_score != null && g.home_win != null)
-      .sort((a, b) => a.tipoff_utc.localeCompare(b.tipoff_utc));
-    const preds = GRID.map(([name, p]) => MODELS[name](p)(games));
+  for (const games of seasons) {
+    const preds = grid.map(([name, p]) => MODELS[name](p)(games));
     games.forEach(g => { const m = market(g); if (m == null || g.p_model_home == null) return;
-      rows.push({ y: g.home_win, m, preds: preds.map(P => P.get(g.game_id)) }); });
+      rows.push({ y: g.home_win, m, preds: preds.map(P => clip(P.get(g.game_id))) }); });
   }
-  const y = rows.map(r => r.y), m = rows.map(r => r.m), bm = brier(m, y);
-  return { n: rows.length, market: bm, results: GRID.map(([name, p], j) => {
-    const d = rows.map(r => Math.min(0.995, Math.max(0.005, r.preds[j])));
-    const b = m.map((pm, i) => logistic(W * logit(pm) + (1 - W) * logit(d[i])));
-    const diff = y.map((v, i) => (b[i] - v) ** 2 - (m[i] - v) ** 2), mean = diff.reduce((a, x) => a + x, 0) / diff.length;
-    const sd = Math.sqrt(diff.reduce((a, x) => a + (x - mean) ** 2, 0) / (diff.length - 1)), half = 1.96 * sd / Math.sqrt(diff.length);
-    return { name, params: p, model: brier(d, y), blend: brier(b, y), gain: -mean, lo: -mean - half, hi: -mean + half };
-  }) };
+  return rows;
+}
+const blendB = (rows, j, w) => brier(rows.map(r => logistic(w * logit(r.m) + (1 - w) * logit(r.preds[j]))), rows.map(r => r.y));
+const W_GRID = Array.from({ length: 11 }, (_, i) => 0.5 + i * 0.05);
+
+function run(holdout) {
+  const train = load(TRAIN);
+  // 1. fit the record model's k and h on training games (all of them, line or not)
+  const all = train.flat(), y = all.map(g => g.home_win);
+  let fit = null;
+  for (const p of RECORD_GRID) { const P = MODELS.record(p)(all), b = brier(all.map(g => clip(P.get(g.game_id))), y); if (!fit || b < fit.b) fit = { ...p, b }; }
+  const grid = GRID.map(([n, p]) => p === 'fit' ? [n, { k: fit.k, h: fit.h }] : [n, p]);
+  // 2. fit each model's blend weight on training rows
+  const trainRows = rowsFor(train, grid);
+  const wFit = grid.map((_, j) => W_GRID.reduce((best, w) => { const b = blendB(trainRows, j, w); return !best || b < best.b ? { w, b } : best; }, null).w);
+  // 3. score on the target set (training again, or the holdout)
+  const rows = holdout ? rowsFor(load(HOLDOUT), grid) : trainRows;
+  const yy = rows.map(r => r.y), m = rows.map(r => r.m);
+  const gainAt = (j, w) => { const d = rows.map((r, i) => (logistic(w * logit(r.m) + (1 - w) * logit(r.preds[j])) - r.y) ** 2 - (r.m - r.y) ** 2);
+    const mean = d.reduce((a, x) => a + x, 0) / d.length, sd = Math.sqrt(d.reduce((a, x) => a + (x - mean) ** 2, 0) / (d.length - 1)), half = 1.96 * sd / Math.sqrt(d.length);
+    return { gain: -mean, lo: -mean - half, hi: -mean + half }; };
+  return { n: rows.length, market: brier(m, yy), fit, results: grid.map(([name, p], j) => ({
+    name, params: p, model: brier(rows.map(r => r.preds[j]), yy), at70: gainAt(j, W), w: wFit[j], atFit: gainAt(j, wFit[j]) })) };
 }
 
 const holdout = process.argv.includes('--holdout');
-const R = evaluate(holdout ? HOLDOUT : TRAIN);
-console.log(`${holdout ? 'HOLDOUT 2025-26' : 'TRAINING 2023-24 + 2024-25'}: ${R.n.toLocaleString()} games with a usable closing line, market Brier ${R.market.toFixed(4)}\n`);
-console.log('model'.padEnd(34) + 'model'.padStart(8) + 'blend'.padStart(9) + '   gain vs market (95% CI)  [+ = blend beats market]');
-R.results.sort((a, b) => b.gain - a.gain).forEach(r => {
+const R = run(holdout);
+const f = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(4);
+console.log(`${holdout ? 'HOLDOUT 2025-26 (settings fit on 2023-25)' : 'TRAINING 2023-24 + 2024-25 (in-sample)'}: ${R.n.toLocaleString()} games with a usable closing line, market Brier ${R.market.toFixed(4)}`);
+console.log(`record model fit on training: k=${R.fit.k}, h=${R.fit.h} (V1 uses k=10, h=0.40)\n`);
+console.log('model'.padEnd(34) + 'model'.padStart(8) + '   gain @ w=0.70'.padEnd(32) + 'fit w   gain @ fit w        [+ = blend beats market]');
+R.results.sort((a, b) => b.atFit.gain - a.atFit.gain).forEach(r => {
   const label = r.name + ' ' + Object.entries(r.params).map(([k, v]) => `${k}=${v}`).join(' ');
-  const f = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(4);
-  console.log(label.padEnd(34) + r.model.toFixed(4).padStart(8) + r.blend.toFixed(4).padStart(9) + `   ${f(r.gain)} [${f(r.lo)}, ${f(r.hi)}]`);
+  console.log(label.padEnd(34) + r.model.toFixed(4).padStart(8) + `   ${f(r.at70.gain)} [${f(r.at70.lo)}, ${f(r.at70.hi)}]`.padEnd(32)
+    + `${r.w.toFixed(2)}    ${f(r.atFit.gain)} [${f(r.atFit.lo)}, ${f(r.atFit.hi)}]`);
 });
+if (!holdout) console.log('\nnote: on training seasons the fitted weights are in-sample, so their gains are optimistic. the holdout is the real check.');
 if (holdout) {
   const log = path.join(__dirname, '..', 'journal', 'holdout-log.md');
   if (!fs.existsSync(log)) fs.writeFileSync(log, '# Holdout log\n\nEvery time the 2025-26 holdout was scored. The pre-registration reports this list.\n\n');
