@@ -1,43 +1,55 @@
 # Pre-registration (DRAFT)
 
-Status: **draft**. It will be frozen by **February 14, 2027** as the GitHub release `prereg-v2`, before the test period starts. The release's date and commit are the proof of when it was written. After that, this file does not change; anything added later is labeled exploratory.
+Status: **draft**. It will be frozen by **February 14, 2027** as the GitHub release `prereg-v2`. The release's date and commit are the record of when it was written. Nothing in it changes after that; anything added later is labeled exploratory.
 
 Items marked **[decide]** are still open.
 
 ## 1. Questions
-**Main:** Does publicly available information add predictive power beyond the closing moneyline in NCAA Division I men's basketball?
+**Main:** Does publicly available information add predictive power beyond the closing betting line in NCAA Division I men's basketball?
 
-- **RQ1 (primary):** Does model V2, built only from public pre-game information, improve on the closing line when blended with it?
-- **RQ2 (secondary):** Do 90%+ favorites win more often than the de-vigged closing line implies?
+- **RQ1 (primary):** Does a model built only from public pre-game information (V2) improve on the closing moneyline when blended with it?
+- **RQ2 (secondary):** Do 90%+ favorites win more often than the de-vigged closing line implies, and does the answer depend on the de-vig method?
 - **RQ3 (secondary):** Is the closing line more accurate than the opening line, and does V2 improve on the opening line?
+- **Spread (secondary):** Does V2 pick the side that covers the closing point spread more than 50% of the time, and more than the 52.4% needed to overcome the sportsbook's margin?
 
-## 2. Test period and sample
-- Games tipping off from **Feb 15, 2027** through the end of the 2027 NCAA tournament (men's Division I, ESPN group 50).
-- Included: games with a closing moneyline, a V2 forecast frozen before tipoff, and a final score.
-- Excluded, decided in advance: closing lines whose two implied probabilities sum to ≤100% or >125%; lines from non-sportsbook sources (model projections, in-game prices); canceled and postponed games.
-
-## 3. Forecasts
-- **Market:** closing moneyline, margin removed with the Shin method. Proportional and power methods reported as robustness checks.
-- **Model V2:** **[decide]** exact specification and settings. Chosen only on 2023–24 and 2024–25 with `analysis/model-lab.js`; checked on the 2025–26 holdout as listed in `journal/holdout-log.md`.
-- **Blend:** log-odds average with market weight **[decide; V1 used 0.70]**.
+## 2. Model V2 (frozen spec)
+- Fit only on the training seasons 2023–24 and 2024–25 (10,037 games with a usable closing line). File: `model/v2.json`, produced by `analysis/v2-freeze.js` at commit **[commit hash at freeze]**.
+- Inputs, all computed only from games on earlier days: Elo (K = 25, home edge 100, log margin-of-victory multiplier, 50% carried over from the previous season); opponent-adjusted offensive and defensive efficiency (points per 100 possessions) and tempo; four factors (effective field-goal %, turnover rate, offensive rebounding rate, free-throw rate); recent form (last 5 margins vs season average); rest days and back-to-backs; travel distance; share of season minutes from players who did not play in the team's previous game; neutral site; conference game; season record; an early-season term.
+- Output: a logistic-regression win probability for the home team, and a linear margin forecast (points) for the spread test.
+- **Blend:** logistic(0.80 × logit(market) + 0.20 × logit(V2)). The 0.80 was chosen on the training seasons.
 - V1 (records only, k = 10, home edge 0.40) keeps running unchanged as a baseline.
+- ESPN's published pre-game probability is **not** part of V2. It is analyzed separately as exploratory.
 
-## 4. Primary hypothesis and test
-- H1: the blend (market + V2) has a lower Brier score than the market alone.
-- Test: per-game paired difference in squared error (blend − market), two-sided, 5% level, with a 95% confidence interval.
-- If the interval is entirely below zero, V2 adds information. If it includes zero or is above zero, it does not.
+## 3. Two tests
+**Test A — historical holdout: the 2025–26 season.** About 5,500 games with a usable closing line. No model was fit, tuned or scored on this season before the freeze. Descriptive market statistics for 2025–26 (market Brier, calibration, favorite–longshot gap, spread cover rates) were looked at while building the dataset; no V2 or V1-variant forecast was scored on it. Every scoring run of the holdout is logged in `journal/holdout-log.md`.
 
-## 5. Secondary tests
-- RQ2: for 90%+ favorites (Shin), observed win rate minus mean implied probability, with a z-test; also reported under proportional and power.
-- RQ3: Brier of opening vs closing line (paired test); blend of opening line + V2 vs opening line alone.
+**Test B — live: Feb 15, 2027 through the end of the 2027 NCAA tournament.** V2 forecasts are saved before tipoff by the Edge Desk pipeline and frozen when the game starts. Requires live V2 logging to be running before Feb 15 **[decide: start date]**.
 
-## 6. What I expect, and why
-Over 17,000 past games the closing line beat every model I tried. V2 should be a better standalone forecaster than V1, but I expect the closing line to already contain the same information, so H1 will most likely not be supported. If the favorite–longshot gap is real, it should be small under Shin and close to zero under power.
+Both tests are run once, after the freeze, with exactly the frozen V2. Both are reported whatever they show.
 
-## 7. What could go wrong
-- ESPN's odds feed changes format or stops listing a book mid-season (the pipeline opens a GitHub issue if a refresh fails).
+## 4. Sample rules (both tests)
+- Included: men's Division I games (ESPN group 50) with a closing moneyline, a V2 forecast and a final score.
+- Excluded, decided in advance: closing lines whose two implied probabilities sum to ≤ 100% or > 125%; lines from non-sportsbook sources (model projections, in-game prices); canceled and postponed games.
+- Market probability: closing moneyline with the margin removed by the Shin method; proportional and power methods reported as robustness checks.
+
+## 5. Primary hypothesis and test
+- **H1:** the blend has a lower Brier score than the market alone.
+- Statistic: per-game paired difference in squared error (blend − market). Two-sided test at the 5% level with a 95% confidence interval, computed separately for Test A and Test B, and for the two pooled.
+- Reading: if the interval is entirely below zero (blend better), V2 adds information; if it includes zero, the data cannot tell; if it is entirely above zero, the blend is worse.
+
+## 6. Expected result and power
+On the training seasons, the blend improved on the market by +0.00024 and +0.00013 (Brier), neither significant. With about 5,500 games, Test A can reliably detect a gain of roughly 0.0006 or more; Test B, with about 2,000–2,500 games, roughly 0.001. **A gain the size seen in training will most likely not be statistically detectable**, and I expect H1 to be unsupported or inconclusive. That outcome would still be informative: it bounds how much public information the closing line leaves out.
+
+## 7. Secondary tests
+- **RQ2:** for 90%+ favorites, observed win rate minus mean implied probability, with a z-test, under Shin, power and proportional.
+- **RQ3:** Brier of opening vs closing line (paired test); blend of opening line + V2 vs opening line alone.
+- **Spread:** share of games where V2's favored side covers the closing spread (pushes excluded), with a 95% interval, against 50% and 52.4%. On training seasons this was 51.3% (50.3–52.3%).
+- **Money:** $1 flat bets at the real closing moneyline when the blend beats break-even by 2+ points; ROI with a 95% interval.
+
+## 8. What could go wrong
+- ESPN's feeds change format or stop listing a sportsbook (the pipeline opens a GitHub issue when a refresh fails).
 - The sportsbook behind the closing line changes during the test period.
-- Fewer games than expected (about 2,000–2,500 likely), making the intervals wide.
+- A box score is missing for a game, so some V2 inputs fall back to their prior values.
 
-## 8. Holdout use
-Every run of the 2025–26 holdout is listed in `journal/holdout-log.md` and will be copied here when this file is frozen.
+## 9. Holdout use
+Copied from `journal/holdout-log.md` at freeze time: **[none so far]**.
