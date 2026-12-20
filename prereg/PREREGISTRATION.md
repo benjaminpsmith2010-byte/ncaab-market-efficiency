@@ -23,7 +23,7 @@ Items marked **[decide]** are still open.
 ## 3. Two tests
 **Test A — historical holdout: the 2025–26 season.** About 5,500 games with a usable closing line. No model was fit, tuned or scored on this season before the freeze. Descriptive market statistics for 2025–26 (market Brier, calibration, favorite–longshot gap, spread cover rates) were looked at while building the dataset; no V2 or V1-variant forecast was scored on it. Every scoring run of the holdout is logged in `journal/holdout-log.md`.
 
-**Test B — live: Feb 15, 2027 through the end of the 2027 NCAA tournament.** V2 forecasts are saved before tipoff by the Edge Desk pipeline and frozen when the game starts. Requires live V2 logging to be running before Feb 15 **[decide: start date]**.
+**Test B — live: Feb 15, 2027 through the end of the 2027 NCAA tournament.** V2 forecasts are saved before tipoff by the Edge Desk pipeline (four refreshes a day) and frozen when the game starts: columns `p_v2_home` and `p_v2_blend_close_home` in `data/forecast-log.csv`, with every input in `data/v2-features.csv`. Live logging started Dec 20, 2026, using the same feature code as this repo (checked: identical features on all 12,535 training games). Games before Feb 15 are a pilot that tests the pipeline and are never pooled into Test B. The scoring script, `analysis/test-b.js`, was written before any test game was played.
 
 Both tests are run once, after the freeze, with exactly the frozen V2. Both are reported whatever they show.
 

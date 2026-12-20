@@ -5,3 +5,8 @@
 - Reading guide written. Important: Berkowitz, Depken & Gandar (2017) already found a favorite-longshot bias in college basketball moneylines, and their working paper discusses how method choice matters. RQ2 must be framed as measuring how much of the bias survives each method on recent data, not as a discovery.
 - Paper outline rewritten as prompts only. Added 10 references.
 - analysis/run-all.js reruns everything (no holdout) in ~2 min.
+
+## Later: V2 live on Edge Desk
+- Copied the V2 feature code into Edge Desk (scripts/v2.js). Checked: identical features to analysis/v2-rich.js on all 12,535 training games; the "upcoming game" path matches the historical path exactly on 326 games across 4 test days.
+- Each refresh now collects box scores for newly finished games, then forecasts every upcoming game. First run: 71 games forecast; 463 box scores added.
+- analysis/test-b.js written now, before any test game. Pilot (before Feb 15) reported separately.
