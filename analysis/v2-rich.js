@@ -102,7 +102,8 @@ function walk(seasons) {
         const travA = km(av, v), travH = km(hv, v);
         const rec = X => (X.w + 2) / (X.w + X.l + 4);
         const espn = g.box && g.box.espn_pregame_home != null && g.box.espn_pregame_home !== '' ? clip(+g.box.espn_pregame_home) : null;
-        rows.push({ si, y: g.home_win, m: market(g), v1: g.p_model_home, espn, gamesMin: Math.min(H.n, A.n),
+        rows.push({ si, y: g.home_win, m: market(g), v1: g.p_model_home, espn, gamesMin: Math.min(H.n, A.n), game_id: g.game_id, tipoff: g.tipoff_utc,
+          margin: g.home_score - g.away_score, spread: g.close_home_spread, ml: [g.close_away_ml, g.close_home_ml], book: g.close_book,
           f: { elo: (eH - eA + (neu ? 0 : ELO.home)) / 400, eff: effMargin / 10, home: neu ? 0 : 1, conf: g.box && +g.box.conf_game ? 1 : 0,
             efg: (fH.efg - fA.efg) * 10, tov: (fA.tov - fH.tov) * 10, oreb: (fH.oreb - fA.oreb) * 10, ftr: (fH.ftr - fA.ftr) * 10,
             form: (form(H) - form(A)) / 10, rest: (rest(H) - rest(A)) / 7, b2b: (rest(H) <= 1 ? 1 : 0) - (rest(A) <= 1 ? 1 : 0),
@@ -152,10 +153,13 @@ function fitLR(X, y, lambda = 1e-3, iters = 800, lr = 0.3) {
   return { predict: x => logistic(x.reduce((a, v, j) => a + (j ? (v - mu[j]) / sd[j] : 1) * w[j], 0)), w, mu, sd };
 }
 
+const FEATS = ['elo', 'eff', 'home', 'conf', 'efg', 'tov', 'oreb', 'ftr', 'form', 'rest', 'b2b', 'travel', 'missing', 'rec', 'early'];
+module.exports = { load, walk, fitLR, market, clip, FEATS, ELO };
+
+if (require.main === module) {
 // ---- run ----
 const rows = walk(TRAIN.map(load)).filter(r => r.m != null && r.v1 != null);
 const S = [rows.filter(r => r.si === 0), rows.filter(r => r.si === 1)];
-const FEATS = ['elo', 'eff', 'home', 'conf', 'efg', 'tov', 'oreb', 'ftr', 'form', 'rest', 'b2b', 'travel', 'missing', 'rec', 'early'];
 const withEspn = r => r.espn != null;
 console.log(`training seasons, ${rows.length} games with a usable closing line (${rows.filter(withEspn).length} with ESPN's pre-game probability)\n`);
 
@@ -244,4 +248,6 @@ console.log('\nblends (weights in log-odds, fit on one season, scored on the oth
   console.log('  market + V2 + ESPN'.padEnd(42) + search([mk, md('v2'), es]));
   console.log('  market + Elo + efficiency + V2'.padEnd(42) + search([mk, md('elo'), md('eff'), md('v2')], 0.05));
   console.log('  market + Elo + eff + V2 + ESPN'.padEnd(42) + search([mk, md('elo'), md('eff'), md('v2'), es], 0.05));
+}
+
 }
