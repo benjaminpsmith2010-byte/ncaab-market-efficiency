@@ -48,3 +48,18 @@ AI coding tools (Claude) helped build the data collection, analysis scripts and 
 
 ## Building V2
 `node analysis/model-lab.js` scores candidate models (V1, scoring margin, margin adjusted for opponents, Elo with margin of victory) on the training seasons 2023-24 and 2024-25 only. Ratings use only games from earlier days. The 2025-26 holdout runs only with `--holdout`, and every run is logged in `journal/holdout-log.md`.
+
+## Reproduce everything
+
+```
+node analysis/run-all.js
+```
+
+Reruns every analysis on the training data and saves the output to `results/`. About 2 minutes. The 2025–26 holdout is not touched; it is scored once, after the pre-registration is frozen (`node analysis/model-lab.js --holdout`, logged in `journal/holdout-log.md`).
+
+## Key files
+- `prereg/PREREGISTRATION.md` — the plan: frozen V2, two tests, what counts as a result
+- `model/v2.json` — the frozen V2 model
+- `paper/main.tex` — paper outline (section prompts only)
+- `docs/READING-GUIDE.md` — papers to read, in order
+- `docs/ZENODO.md`, `docs/MENTOR.md` — next steps

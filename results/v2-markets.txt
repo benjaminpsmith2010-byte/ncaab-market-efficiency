@@ -1,0 +1,21 @@
+PART 1 · the closing point spread (all seasons, no model)
+
+  2023-24   home covers 50.1% of 5,803 (95% CI 48.8%–51.4%) · favorite covers 50.4% of 5,790 (95% CI 49.2%–51.7%) · 20+ pt underdogs cover 50.8% of 415 (95% CI 46.0%–55.7%)
+  2024-25   home covers 49.9% of 5,764 (95% CI 48.7%–51.2%) · favorite covers 49.5% of 5,764 (95% CI 48.2%–50.8%) · 20+ pt underdogs cover 51.2% of 406 (95% CI 46.4%–56.1%)
+  2025-26   home covers 49.1% of 5,722 (95% CI 47.8%–50.4%) · favorite covers 48.4% of 5,722 (95% CI 47.1%–49.7%) · 20+ pt underdogs cover 51.4% of 498 (95% CI 47.0%–55.8%)
+  2026-27*  home covers 47.4% of 1,701 (95% CI 45.1%–49.8%) · favorite covers 46.9% of 1,701 (95% CI 44.5%–49.3%) · 20+ pt underdogs cover 48.5% of 365 (95% CI 43.4%–53.6%)
+  (* season to date. 50% = unbiased; a strategy needs 52.4% to beat the vig)
+
+PART 2 · V2 against the market (training seasons, each scored by a model fit on the other)
+
+  against the closing spread (bet the side V2 favors when it disagrees by at least X points):
+    disagree ≥ 0 pts: wins 51.3% of 10,012 (95% CI 50.3%–52.3%)  
+    disagree ≥ 2 pts: wins 51.2% of 5,405 (95% CI 49.9%–52.6%)  
+    disagree ≥ 4 pts: wins 51.5% of 2,614 (95% CI 49.5%–53.4%)  
+    disagree ≥ 6 pts: wins 50.5% of 1,379 (95% CI 47.9%–53.2%)  
+    disagree ≥ 8 pts: wins 50.7% of 751 (95% CI 47.2%–54.3%)  
+  margin error (RMSE): V2 11.95 pts vs closing spread 11.15 pts
+
+  moneyline, $1 flat at the real closing price when the forecast beats break-even by 2+ pts:
+    V2 alone                 6,024 bets · profit −$358 · ROI -5.9% ±4.1%
+    V2 blend (≈80% market)   816 bets · profit +$24 · ROI 2.9% ±10.3%

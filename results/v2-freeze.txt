@@ -1,0 +1,2 @@
+V2 fit on 10037 training games. blend weight (market) = 0.8. wrote model/v2.json
+weights: intercept +0.781 · elo +0.302 · eff +1.064 · home +0.158 · conf -0.174 · efg -0.179 · tov -0.006 · oreb -0.010 · ftr -0.031 · form +0.049 · rest -0.030 · b2b -0.094 · travel +0.083 · missing -0.123 · rec -0.094 · early -0.063

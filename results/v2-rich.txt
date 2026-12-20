@@ -1,0 +1,28 @@
+training seasons, 10037 games with a usable closing line (9871 with ESPN's pre-game probability)
+
+standalone models (no market), Brier on the season they were NOT fit on:
+  V1-style record only                    24-25: 0.2017 (mkt 0.1766) gain −0.02509 [−0.02853, −0.02165]   23-24: 0.1903 (mkt 0.1667) gain −0.02353 [−0.02720, −0.01986]
+  Elo                                     24-25: 0.1912 (mkt 0.1766) gain −0.01459 [−0.01735, −0.01183]   23-24: 0.1854 (mkt 0.1667) gain −0.01866 [−0.02198, −0.01534]
+  adjusted efficiency                     24-25: 0.1859 (mkt 0.1766) gain −0.00926 [−0.01162, −0.00689]   23-24: 0.1807 (mkt 0.1667) gain −0.01399 [−0.01685, −0.01113]
+  all public features                     24-25: 0.1845 (mkt 0.1766) gain −0.00792 [−0.01048, −0.00536]   23-24: 0.1776 (mkt 0.1667) gain −0.01085 [−0.01372, −0.00798]
+  ESPN pre-game probability               24-25: 0.1823 (mkt 0.1769) gain −0.00542 [−0.00716, −0.00368]   23-24: 0.1681 (mkt 0.1665) gain −0.00164 [−0.00373, +0.00046]
+  all features + ESPN                     24-25: 0.1813 (mkt 0.1769) gain −0.00439 [−0.00624, −0.00254]   23-24: 0.1684 (mkt 0.1665) gain −0.00195 [−0.00420, +0.00029]
+
+market + public information (the real test; gain = beats the closing line out of sample):
+  market + all features                   24-25: 0.1768 (mkt 0.1766) gain −0.00015 [−0.00133, +0.00103]   23-24: 0.1665 (mkt 0.1667) gain +0.00024 [−0.00077, +0.00125]
+  market + all features + ESPN            24-25: 0.1775 (mkt 0.1769) gain −0.00059 [−0.00175, +0.00058]   23-24: 0.1657 (mkt 0.1665) gain +0.00077 [−0.00030, +0.00184]
+  market + ESPN only                      24-25: 0.1777 (mkt 0.1769) gain −0.00077 [−0.00151, −0.00002]   23-24: 0.1660 (mkt 0.1665) gain +0.00050 [+0.00008, +0.00091]
+
+weights in "market + all features + ESPN" (standardized; fit on 2024-25):
+  intercept +0.765 · market +1.061 · elo -0.020 · eff +0.229 · home -0.030 · conf +0.008 · efg -0.137 · tov -0.036 · oreb +0.015 · ftr -0.067 · form +0.049 · rest -0.017 · b2b -0.077 · travel +0.055 · missing -0.084 · rec +0.013 · early -0.069 · espn +0.210
+
+public model blended with the market at a fitted weight (V2 candidate), out of sample:
+  all features                            24-25: w=0.80 gain +0.00024 [−0.00029, +0.00076]   23-24: w=0.75 gain +0.00013 [−0.00053, +0.00079]
+  all features + ESPN                     24-25: w=0.50 gain −0.00057 [−0.00149, +0.00034]   23-24: w=0.67 gain +0.00102 [+0.00026, +0.00178]
+
+blends (weights in log-odds, fit on one season, scored on the other):
+  market + V2                             24-25: w=[0.80, 0.20] gain +0.00024 [−0.00029, +0.00076]   23-24: w=[0.74, 0.26] gain +0.00011 [−0.00058, +0.00079]
+  market + ESPN                           24-25: w=[0.64, 0.36] gain −0.00054 [−0.00120, +0.00012]   23-24: w=[0.96, 0.04] gain +0.00018 [+0.00009, +0.00027]
+  market + V2 + ESPN                      24-25: w=[0.60, 0.12, 0.28] gain −0.00029 [−0.00098, +0.00039]   23-24: w=[0.76, 0.24, -0.00] gain +0.00022 [−0.00041, +0.00085]
+  market + Elo + efficiency + V2          24-25: w=[0.80, 0.00, 0.00, 0.20] gain +0.00024 [−0.00029, +0.00076]   23-24: w=[0.75, 0.00, 0.00, 0.25] gain +0.00013 [−0.00053, +0.00079]
+  market + Elo + eff + V2 + ESPN          24-25: w=[0.60, 0.00, 0.00, 0.10, 0.30] gain −0.00034 [−0.00102, +0.00034]   23-24: w=[0.75, 0.00, 0.00, 0.25, -0.00] gain +0.00020 [−0.00046, +0.00086]

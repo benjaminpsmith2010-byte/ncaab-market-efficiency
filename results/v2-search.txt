@@ -1,0 +1,18 @@
+training seasons only; 10037 games with a usable closing line
+
+top Elo settings by standalone Brier on 2024-25 (settings chosen on that season, so treat as in-sample):
+  K=32 home=100 mov=log carry=0.5  Brier 0.1913
+  K=25 home=100 mov=log carry=0.5  Brier 0.1913
+  K=25 home=100 mov=log carry=0.75  Brier 0.1913
+  K=32 home=100 mov=log carry=0.75  Brier 0.1915
+  K=25 home=100 mov=538 carry=0.75  Brier 0.1915
+  K=25 home=80 mov=log carry=0.75  Brier 0.1915
+  K=25 home=80 mov=log carry=0.5  Brier 0.1916
+  K=25 home=80 mov=538 carry=0.75  Brier 0.1916
+
+best settings: K=32 home=100 mov=log carry=0.5
+market Brier: 2023-24 0.1667 · 2024-25 0.1766
+Elo Brier:    2023-24 0.1862 · 2024-25 0.1913
+rest adjustment (fit 23-24): intercept 0.166, elo scale 0.987, rest -0.181 per 7 days
+eloP     cross-season blend: w fit on 23-24 = 0.96 → gain on 24-25 +0.00003 ±0.00010 | w fit on 24-25 = 0.94 → gain on 23-24 +0.00001 ±0.00017
+eloRest  cross-season blend: w fit on 23-24 = 0.96 → gain on 24-25 +0.00004 ±0.00011 | w fit on 24-25 = 0.94 → gain on 23-24 +0.00001 ±0.00018

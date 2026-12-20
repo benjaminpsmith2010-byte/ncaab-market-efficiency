@@ -9,47 +9,91 @@
 \usepackage[natbibapa]{apacite}
 \usepackage{hyperref}
 
-\title{Does a Record-Based Model Add Information Beyond the Closing Line? Evidence from NCAA Men's Basketball}
+\title{Is Public Information Priced Into College Basketball Closing Lines? A Pre-Registered Test}
 \author{Benjamin Smith\\Georgetown Preparatory School}
 \date{Draft, \today}
 
 \begin{document}
 \maketitle
 
+% HOW TO USE THIS FILE: every section below lists the questions it has to answer, the results it
+% uses and where those results come from. Write the answers yourself, in your own words. Nothing
+% here is draft prose. Order to write in: Data, Methods, Related Work, Introduction, then Results,
+% Discussion and Abstract once the tests are run.
+
 \begin{abstract}
-% Under 250 words. Written last (Apr 28 -- May 4).
+% Under 250 words, written last. Answer in one or two sentences each: What question? What data?
+% What forecasts? What test, decided in advance? What did you find for RQ1, RQ2 and the spread?
+% What does it mean?
 \end{abstract}
 
 \section{Introduction}
-% Feb 15--21. The question, why market efficiency matters, what this paper does, the main finding.
+% - Why is a betting line a good test of whether markets use information? (prices = forecasts,
+%   outcomes known within hours, thousands of repetitions)
+% - What has earlier work found about college basketball markets? (one or two sentences; details
+%   go in Related Work)
+% - What does this paper do that is different? (modern legal-era data; probabilities and Brier
+%   scores; a rich public-data model; a pre-registered test on games after the model was frozen)
+% - What did you find? (one sentence per research question)
 
 \section{Related Work}
-% Feb 22--28. Betting-market efficiency, forecast evaluation, \citet{borghesi2009}, \citet{wolfers2006}.
+% Three short groups, from docs/READING-GUIDE.md:
+% (1) efficiency of college basketball betting markets: \citet{paul2005}, \citet{colquitt2001},
+%     \citet{berkowitz2015}, \citet{borghesi2009}, \citet{wolfers2006}
+% (2) the favorite--longshot bias: \citet{snowberg2010}, \citet{berkowitz2017}
+% (3) turning odds into probabilities: \citet{shin1993}, \citet{strumbelj2014}, \citet{clarke2017},
+%     and the Berkowitz, Depken and Gandar working paper on method choice
+% End with the gap: what is still not known, and which part this paper answers.
 
 \section{Data}
-% Mar 1--7. Sources, sample, how forecasts were timestamped, backfill vs. live, limits (see data/README.md).
+% - Source (ESPN public feeds), seasons (2023--24 to 2026--27), which games (Division I, group 50)
+% - Live logging vs. rebuilt seasons; why every forecast uses only information from earlier days
+% - Closing and opening moneylines, spreads, which sportsbook (data quality table on the site)
+% - Box scores, player minutes, venues: what was collected and why
+% - Exclusions, decided in advance, and how many games each removed
+% Table 1: games by season (Research data tab -> Data quality).
 
 \section{Methods}
-% Mar 8--14. Removing the vig, the model, the blend, Brier score and log loss, the paired test.
-The market's probability that the home team wins comes from the two moneylines, converted to decimal odds $d_a$ and $d_h$, with the bookmaker's margin removed proportionally:
+% - Removing the margin: the three methods and why Shin is the main one.
 \begin{equation}
-p^{\text{mkt}}_h = \frac{1/d_h}{1/d_a + 1/d_h}.
+q_i = \frac{1}{d_i},\quad S = q_a + q_h,\qquad
+p_i = \frac{\sqrt{z^2 + 4(1-z)\,q_i^2/S} - z}{2(1-z)}\quad\text{with } z \text{ chosen so } p_a + p_h = 1.
 \end{equation}
-A forecast $p_i$ for game $i$ with outcome $y_i \in \{0,1\}$ is scored with the Brier score
+% - Model V1 (records) and model V2 (Elo, adjusted efficiency, four factors, form, rest, travel,
+%   minutes missing). Explain each input in one sentence. Spec: model/v2.json.
+% - The blend in log-odds, and how its weight was chosen on training seasons only.
+% - Scoring: Brier score and its decomposition (reliability, resolution).
 \begin{equation}
 B = \frac{1}{N}\sum_{i=1}^{N}(p_i - y_i)^2.
 \end{equation}
+% - The pre-registered test: paired difference in squared error, confidence interval, two test
+%   sets (2025--26 holdout, live games from Feb 15, 2027). Point to prereg/PREREGISTRATION.md
+%   and its release date.
+% - Secondary tests: favorite--longshot gap by method (RQ2), opening vs. closing (RQ3),
+%   point spread, money test.
 
 \section{Results}
-% Apr 14--20.
+% Report every pre-registered test, in the order the pre-registration lists them, whatever it shows.
+% Figure 1: weekly Brier, market vs. V1 vs. blend (Research data tab).
+% Table 2: Brier by season and the blend-minus-market difference with 95% CI.
+% Table 3: Test A and Test B results for H1.
+% Table 4: 90%+ favorites by de-vig method (RQ2).
+% Table 5: opening vs. closing line (RQ3); spread cover rates; money test.
+% Then exploratory results, clearly labeled (ESPN's own forecast, sportsbook differences).
 
 \section{Discussion}
-% Apr 21--27.
+% - What do the results say about how efficient this market is?
+% - What does RQ2 mean for earlier findings of a favorite--longshot bias?
+% - Limits: one sport, one data source, sportsbook changes, test size, the injury proxy.
+% - What would you test next?
 
 \section{Conclusion}
+% Three or four sentences.
 
 \section*{Acknowledgments}
-% Prof. Rick Borghesi for suggesting the project. AI tools used, and for what.
+% Prof. Rick Borghesi (University of South Florida) suggested the research design. State plainly
+% which tools you used (including AI coding tools) and for what, as the journal you submit to
+% requires.
 
 \bibliographystyle{apacite}
 \bibliography{references}
