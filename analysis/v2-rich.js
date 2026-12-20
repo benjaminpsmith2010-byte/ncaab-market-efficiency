@@ -206,3 +206,42 @@ for (const [label, featsOf, filter] of [['  all features', r => FEATS.map(k => r
   }
   console.log(label.padEnd(42) + out.join('   '));
 }
+
+// ---- blends: three-way (market, V2, ESPN) and an ensemble of models, weights fit on one season, scored on the other ----
+console.log('\nblends (weights in log-odds, fit on one season, scored on the other):');
+{
+  const models = [
+    ['elo', r => [r.f.elo]],
+    ['eff', r => [r.f.eff, r.f.home]],
+    ['v2', r => FEATS.map(k => r.f[k])],
+  ];
+  const preds = {};   // preds[te][name] = array over S[te] (fit on the other season)
+  for (const [tr, te] of [[0, 1], [1, 0]]) {
+    preds[te] = {};
+    for (const [nm, fo] of models) { const X = r => [1, ...fo(r)], M = fitLR(S[tr].map(X), S[tr].map(r => r.y)); preds[te][nm] = S[te].map(r => clip(M.predict(X(r)))); preds['fit' + tr] = preds['fit' + tr] || {}; preds['fit' + tr][nm] = S[tr].map(r => clip(M.predict(X(r)))); }
+  }
+  const L = p => logit(clip(p));
+  // generic weight search over a simplex grid
+  function search(comps, step = 0.02) {
+    const out = [];
+    for (const [tr, te] of [[0, 1], [1, 0]]) {
+      const ok = i => comps.every(c => c.get(tr, i, true) != null), okT = i => comps.every(c => c.get(te, i, false) != null);
+      const idxA = S[tr].map((_, i) => i).filter(ok), idxB = S[te].map((_, i) => i).filter(okT);
+      const combo = (s, idx, w, fit) => idx.map(i => logistic(comps.reduce((a, c, j) => a + w[j] * L(c.get(s, i, fit)), 0)));
+      let best = null; const k = comps.length;
+      const rec = (j, left, w) => { if (j === k - 1) { const ww = [...w, left]; const sc = brier(combo(tr, idxA, ww, true), idxA.map(i => S[tr][i].y)); if (!best || sc < best.s) best = { w: ww, s: sc }; return; }
+        for (let x = 0; x <= left + 1e-9; x += step) rec(j + 1, left - x, [...w, x]); };
+      rec(0, 1, []);
+      const p = combo(te, idxB, best.w, false), y = idxB.map(i => S[te][i].y), m = idxB.map(i => S[te][i].m);
+      out.push(`${te ? '24-25' : '23-24'}: w=[${best.w.map(x => x.toFixed(2)).join(', ')}] gain ${fmtG(p, m, y)}`);
+    }
+    return out.join('   ');
+  }
+  const mk = { get: (s, i) => S[s][i].m }, es = { get: (s, i) => S[s][i].espn };
+  const md = nm => ({ get: (s, i, fit) => fit ? preds['fit' + s][nm][i] : preds[s][nm][i] });
+  console.log('  market + V2'.padEnd(42) + search([mk, md('v2')]));
+  console.log('  market + ESPN'.padEnd(42) + search([mk, es]));
+  console.log('  market + V2 + ESPN'.padEnd(42) + search([mk, md('v2'), es]));
+  console.log('  market + Elo + efficiency + V2'.padEnd(42) + search([mk, md('elo'), md('eff'), md('v2')], 0.05));
+  console.log('  market + Elo + eff + V2 + ESPN'.padEnd(42) + search([mk, md('elo'), md('eff'), md('v2'), es], 0.05));
+}
