@@ -2,7 +2,6 @@
 
 Status: **draft**. It will be frozen by **February 14, 2027** as the GitHub release `prereg-v2`. The release's date and commit are the record of when it was written. Nothing in it changes after that; anything added later is labeled exploratory.
 
-Items marked **[decide]** are still open.
 
 ## 1. Questions
 **Main:** Does publicly available information add predictive power beyond the closing betting line in NCAA Division I men's basketball?
@@ -40,10 +39,10 @@ All three tests use exactly the frozen V2 and are reported whatever they show. T
 - Reading: if the interval is entirely below zero (blend better), V2 adds information; if it includes zero, the data cannot tell; if it is entirely above zero, the blend is worse.
 
 ## 6. Expected result and power
-On the training seasons, the blend improved on the market by +0.00024 and +0.00013 (Brier), neither significant. With about 5,500 games, Test A can reliably detect a gain of roughly 0.0006 or more; Test B, with about 2,000–2,500 games, roughly 0.001; Test C, with about 5,500 games, roughly 0.0006, and B + C pooled roughly 0.0005. **A gain the size seen in training will most likely not be statistically detectable**, and I expect H1 to be unsupported or inconclusive. That outcome would still be informative: it bounds how much public information the closing line leaves out.
+On the training seasons, the blend improved on the market by +0.00024 and +0.00013 (Brier), neither significant. The per-game difference has a standard deviation of about 0.019, so with 80% power at the 5% level the smallest detectable gain is about 0.0007 for Test A (about 5,500 games), 0.0011 for Test B (about 2,250), 0.0007 for Test C (about 5,500), 0.0006 for B and C pooled, and 0.0005 for all three pooled. **A gain the size seen in training will most likely not be statistically detectable**, and I expect H1 to be unsupported or inconclusive. That outcome would still be informative: it bounds how much public information the closing line leaves out.
 
 ## 7. Secondary tests
-- **RQ2:** for 90%+ favorites, observed win rate minus mean implied probability, with a z-test, under Shin, power and proportional.
+- **RQ2:** for 90%+ favorites, observed win rate minus mean implied probability, with a z-test, under Shin, power and proportional. Two robustness checks (added Dec 20, 2026; `analysis/rq2-robust.js`): (a) the same games under every method (favorites the proportional method puts at 90%+), and (b) a calibration slope using every game, a logistic regression of the favorite winning on logit(implied probability), where a slope above 1 means favorites are underpriced. On the seasons already seen (exploratory), the slopes are 1.17 (proportional), 1.07 (Shin; z = 2.6 against 1) and 0.99 (power). **Confirmatory test:** the same three analyses on Test B and Test C games, which no one has seen; H2: the proportional slope exceeds the Shin slope, and the power slope is not different from 1.
 - **RQ3:** Brier of opening vs closing line (paired test); blend of opening line + V2 vs opening line alone.
 - **Spread:** share of games where V2's favored side covers the closing spread (pushes excluded), with a 95% interval, against 50% and 52.4%. On training seasons this was 51.3% (50.3–52.3%).
 - **Money:** $1 flat bets at the real closing moneyline when the blend beats break-even by 2+ points; ROI with a 95% interval.

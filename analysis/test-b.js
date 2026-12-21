@@ -7,9 +7,12 @@
 
 const { readCSV, brier } = require('./lib');
 const START = '2027-02-15';
+// same exclusions as training: implied probabilities must sum to more than 100% and at most 125%
+const implied = a => { a = +a; return a > 0 ? 100 / (a + 100) : -a / (-a + 100); };
+const okLine = r => { const s = implied(r.close_away_ml) + implied(r.close_home_ml); return s > 1 && s <= 1.25; };
 const rows = readCSV('forecast-log.csv').filter(r => r.league === 'ncaam' && r.home_win != null
   && r.p_v2_home != null && r.p_market_close_home != null && r.p_v2_blend_close_home != null
-  && !/accuscore|numberfire|live odds/i.test(r.close_book || ''));
+  && !/accuscore|numberfire|live odds/i.test(r.close_book || '') && okLine(r));
 
 function test(label, R) {
   if (R.length < 2) { console.log(`${label}: ${R.length} games, nothing to test yet`); return; }
