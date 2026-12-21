@@ -18,6 +18,8 @@ const steps = [
   ['v2-rich', 'analysis/v2-rich.js'],         // full V2, cross-season, blends
   ['v2-freeze', 'analysis/v2-freeze.js'],     // writes model/v2.json
   ['v2-markets', 'analysis/v2-markets.js'],   // spread and money tests
+  ['rq2-robust', 'analysis/rq2-robust.js'],   // sub-question 3: same games, calibration slopes
+  ['test-a-dry', 'analysis/test-a.js --dry-run'], // Test A plumbing on a training season (the real run is once, after Feb 14)
 ];
 const root = path.join(__dirname, '..'), out = path.join(root, 'results');
 fs.mkdirSync(out, { recursive: true });
@@ -25,7 +27,7 @@ for (const [name, file] of steps) {
   process.stdout.write(`${name.padEnd(12)} `);
   const t = Date.now();
   try {
-    const text = execFileSync('node', [file], { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20 });
+    const text = execFileSync('node', file.split(' '), { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20 });
     fs.writeFileSync(path.join(out, name + '.txt'), text);
     console.log(`ok (${((Date.now() - t) / 1000).toFixed(0)}s) -> results/${name}.txt`);
   } catch (e) {

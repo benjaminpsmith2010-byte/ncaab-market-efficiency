@@ -1,8 +1,8 @@
 
-LIVE (saved before tipoff), closing market: 345 games
-  Brier     market 0.1529   model 0.1892   blend 0.1550
-  log loss  market 0.4544   model 0.5610   blend 0.4656
-  gain from blending (market error − blend error, negative = blend worse): -0.0021 (95% CI -0.0052 to 0.0010, t = -1.34)
+LIVE (saved before tipoff), closing market: 366 games
+  Brier     market 0.1555   model 0.1901   blend 0.1571
+  log loss  market 0.4607   model 0.5633   blend 0.4704
+  gain from blending (market error − blend error, negative = blend worse): -0.0016 (95% CI -0.0047 to 0.0014, t = -1.04)
   best market weight in hindsight: 1
 
 BACKFILL (rebuilt after the fact), closing market: 1588 games
@@ -11,8 +11,8 @@ BACKFILL (rebuilt after the fact), closing market: 1588 games
   gain from blending (market error − blend error, negative = blend worse): -0.0013 (95% CI -0.0030 to 0.0004, t = -1.53)
   best market weight in hindsight: 0.95
 
-ALL GAMES, closing market: 1933 games
-  Brier     market 0.1619   model 0.2046   blend 0.1633
-  log loss  market 0.4773   model 0.5973   blend 0.4857
-  gain from blending (market error − blend error, negative = blend worse): -0.0014 (95% CI -0.0029 to 0.0000, t = -1.92)
+ALL GAMES, closing market: 1954 games
+  Brier     market 0.1623   model 0.2046   blend 0.1636
+  log loss  market 0.4783   model 0.5973   blend 0.4864
+  gain from blending (market error − blend error, negative = blend worse): -0.0014 (95% CI -0.0028 to 0.0001, t = -1.82)
   best market weight in hindsight: 0.95

@@ -1,0 +1,4 @@
+DRY RUN · 2024-25 (training season, in-sample; not a test): 5647 games
+  Brier  market 0.1766 · V2 0.1818 · blend 0.1762
+  gain from blending (market − blend) +0.00039, 95% CI [−0.00007, +0.00085]
+  cannot tell apart (inconclusive)
