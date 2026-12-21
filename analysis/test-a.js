@@ -38,6 +38,9 @@ const out = `${real ? 'TEST A · 2025-26 holdout' : 'DRY RUN · 2024-25 (trainin
   gain from blending (market − blend) ${f(mean)}, 95% CI [${f(mean - h)}, ${f(mean + h)}]
   ${verdict}`;
 console.log(out);
+// what analysis/primary.js needs to pool this with Test B
+fs.writeFileSync(path.join(__dirname, '..', 'results', real ? 'test-a.json' : 'test-a-dry.json'),
+  JSON.stringify({ n: d.length, sum: d.reduce((a, x) => a + x, 0), sumsq: d.reduce((a, x) => a + x * x, 0) }) + '\n');
 if (real) {
   const commit = execSync('git rev-parse --short HEAD').toString().trim();
   fs.appendFileSync(LOG, `\n## TEST A — ${new Date().toISOString().slice(0, 16)}Z, commit ${commit}\n\nCommand: node analysis/test-a.js --the-one-look\n\n\`\`\`\n${out}\n\`\`\`\n`);

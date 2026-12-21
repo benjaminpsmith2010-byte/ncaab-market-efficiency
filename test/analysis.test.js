@@ -13,6 +13,9 @@ near(fairHome(r(), 'close'), 0.6 - (0.6 + 100 / 230 - 1) / 2);
 const g = games([{ home_win: 1, open_home_ml: '-200', open_away_ml: '+170', close_home_ml: '+100', close_away_ml: '-120', tipoff_utc: '2027-01-02T00:00Z' }]);
 assert(big(g).length === 1 && g[0].underdog && g[0].gap < -0.5); assert.strictEqual(g[0].day, '2027-01-01');
 near(reversal([{ dp: 0.1, res: -0.05, day: 'a' }, { dp: -0.2, res: 0.1, day: 'b' }]).b, -0.5);
+// pooling two parts gives the same answer as one list
+const { tally, pool } = require('../analysis/primary'), xs = [0.1, -0.2, 0.05, 0.3, -0.1], whole = pool([tally(xs)]), halves = pool([tally(xs.slice(0, 2)), tally(xs.slice(2))]);
+near(whole.mean, 0.03); near(whole.sd, Math.sqrt(0.153 - 5 * 0.03 ** 2) / 2); near(whole.lo, halves.lo); near(whole.hi, halves.hi);
 // V2 is frozen: this is the file from Dec 20, 2026
 assert.strictEqual(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, '../model/v2.json'))).digest('hex'),
   '884e9b6bfd15d1f28d29948aa421d6ebe5f9a678cb7cc5263981a230af97f136');

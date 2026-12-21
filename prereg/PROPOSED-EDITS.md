@@ -1,6 +1,6 @@
-# Proposed edits to the pre-registration
+# Edits to the pre-registration, Dec 21, 2026
 
-Written Dec 21, 2026 with AI help. **Nothing here is in the plan yet.** Each one needs Ben's yes or no before the freeze on February 14, 2027. V2, its weights and the 0.80 blend do not change in any of them. Log each decision, with a reason, in the journal.
+**All four are now in the draft plan.** Written with AI help; Ben asked Claude to choose the best options and apply them. Any of them can still be changed before the freeze on February 14, 2027, except that the line-move test is only "written in advance" for games played after Dec 21. V2, its weights and the 0.80 blend do not change in any of them. The proposals are kept below as they were written.
 
 ## 1. Fix wording that is out of date (sections 3 and 4)
 - Section 3 says "four refreshes a day." Refreshes have been scheduled hourly since Dec 21, because GitHub was starting them 3 to 5 hours late.
@@ -15,7 +15,9 @@ Tests A, B, C and the pooled test each get a 5% test of H1, which gives four cha
 - (a) make the pooled A+B+C result the single primary test and the others supporting, or
 - (b) keep all four and use a Holm correction.
 
-Option (a) has the most power, but it isn't final until spring 2028. If a result is needed for applications in fall 2027, Tests A and B would be reported then as interim.
+**Chosen: neither. Tests A and B pooled are the primary result, and Test C is a separate replication.** It is ready in April 2027, before the paper and fall applications, and it can detect a gain of about 0.0006, against 0.0005 for all three pooled. Keeping C separate also makes it a clean replication.
+
+The reasoning on the original options: option (a) has the most power, but it isn't final until spring 2028. If a result is needed for applications in fall 2027, Tests A and B would be reported then as interim.
 
 ## 4. Add the line-move question as exploratory (new part of section 7)
 **Question.** When a moneyline moves a lot between open and close, does it move too far?

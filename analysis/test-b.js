@@ -26,7 +26,10 @@ function test(label, R) {
   console.log(`  gain from blending (market − blend) ${f(mean)}, 95% CI [${f(mean - h)}, ${f(mean + h)}], z = ${z.toFixed(2)}`);
   console.log('  ' + (mean - h > 0 ? 'blend beats the market (H1 supported)' : mean + h < 0 ? 'blend is worse than the market' : 'cannot tell apart (inconclusive)'));
 }
-test('pilot (before Feb 15, not part of the test)', rows.filter(r => r.tipoff_utc < START));
-test('TEST B (Feb 15, 2027 to the end of the 2026-27 season)', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2027-07-01'));
-test('TEST C (all of 2027-28)', rows.filter(r => r.tipoff_utc >= '2027-07-01' && r.tipoff_utc < '2028-07-01'));
-test('B + C pooled', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2028-07-01'));
+if (require.main === module) {
+  test('pilot (before Feb 15, not part of the test)', rows.filter(r => r.tipoff_utc < START));
+  test('TEST B (Feb 15, 2027 to the end of the 2026-27 season)', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2027-07-01'));
+  test('TEST C (all of 2027-28)', rows.filter(r => r.tipoff_utc >= '2027-07-01' && r.tipoff_utc < '2028-07-01'));
+  test('B + C pooled', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2028-07-01'));
+}
+module.exports = { testB: () => rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2027-07-01') };

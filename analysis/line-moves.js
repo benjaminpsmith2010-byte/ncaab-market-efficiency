@@ -1,7 +1,7 @@
 // EXPLORATORY (Dec 21, 2026): when the moneyline moves a lot from open to close, does it move too far?
 // The pattern was found by looking at games through Dec 10, 2026, so those games can't also test it.
 // "New games" are live games from Dec 22, 2026 on. Market prices only: no V1 or V2 forecast is used.
-// Plan and power: prereg/PROPOSED-EDITS.md. run: node analysis/line-moves.js
+// Plan and power: prereg/PREREGISTRATION.md, section 7. run: node analysis/line-moves.js
 const { readCSV, logit, NOT_A_BOOK, implied } = require('./lib');
 const CUT = 0.5;                       // log-odds
 const START = '2026-12-22T05:00Z';     // midnight ET, Dec 22
