@@ -38,7 +38,7 @@ All three tests use exactly the frozen V2 and are reported whatever they show. T
 
 ## 5. Primary hypothesis and test
 - **H1:** the blend has a lower Brier score than the market alone.
-- Statistic: per-game paired difference in squared error (blend − market). Two-sided test at the 5% level with a 95% confidence interval, computed per game.
+- Statistic: per-game paired difference in squared error (blend − market). Two-sided test at the 5% level with a 95% confidence interval.
 - **Primary result: Tests A and B pooled**, computed once, after the 2027 NCAA tournament, whatever Test A shows (`analysis/primary.js`). This is the only test that decides H1.
 - **Replication: Test C**, reported on its own with the same statistic, after the 2027–28 season.
 - Supporting, never used on their own to claim H1: Test A alone, Test B alone, B and C pooled, and all three pooled.
