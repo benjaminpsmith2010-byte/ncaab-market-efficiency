@@ -62,6 +62,10 @@ Reruns every analysis on the training data and saves the output to `results/`. A
 - `model/v2.json` — the frozen V2 model
 - `analysis/test-a.js`, `analysis/test-b.js` — the pre-registered tests (A: one look at 2025–26 after Feb 14; B and C: live games), written before any test game was scored
 - `analysis/rq2-robust.js` — sub-question 3 robustness
+- `analysis/coverage.js` — which games have no closing line
+- `analysis/line-moves.js` — exploratory: do big line moves go too far?
+- `prereg/PROPOSED-EDITS.md` — changes to the plan waiting for a decision
+- `test/analysis.test.js` — checks that run on every push
 - `paper/main.tex` — paper outline (section prompts only)
 - `docs/READING-GUIDE.md` — papers to read, in order
 - `docs/ZENODO.md`, `docs/MENTOR.md` — next steps

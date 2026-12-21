@@ -1,12 +1,12 @@
 // past seasons (2023-24 to 2025-26) plus this season's backfill: market vs model, and the
 // heavy-favourite check (do 90%+ favourites win more often than the de-vigged closing line says?)
 // run: node analysis/history.js
-const { readCSV, brier, ok } = require('./lib');
+const { readCSV, brier, ok, usableClose } = require('./lib');
 const files = ['history/ncaam-2024.csv', 'history/ncaam-2025.csv', 'history/ncaam-2026.csv', 'backfill.csv'];
 const pct = x => (100 * x).toFixed(1) + '%';
 let all = [];
 for (const f of files) {
-  const g = readCSV(f).filter(r => ok(r.p_market_close_home) && ok(r.p_model_home) && r.home_win != null);
+  const g = readCSV(f).filter(r => ok(r.p_market_close_home) && ok(r.p_model_home) && r.home_win != null && usableClose(r));
   all = all.concat(g);
   report(f, g);
 }

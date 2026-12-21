@@ -2,11 +2,11 @@
 // run: node analysis/score.js [since yyyy-mm-dd]
 // each test uses only games with both forecasts and a final score, so all
 // forecasts are graded on the same games.
-const { blend, brier, logloss, ok, allGames } = require('./lib.js');
+const { blend, brier, logloss, ok, allGames, usableClose } = require('./lib.js');
 const W = 0.70; // market weight in the blend (fixed in advance)
 
 function evaluate(rows, mkt, mdl, since) {
-  const g = rows.filter(r => r.home_win != null && ok(r[mkt]) && ok(r[mdl]) && (!since || r.tipoff_utc >= since));
+  const g = rows.filter(r => r.home_win != null && usableClose(r) && ok(r[mkt]) && ok(r[mdl]) && (!since || r.tipoff_utc >= since));
   const out = { n: g.length };
   if (g.length < 2) return out;
   const ys = g.map(r => r.home_win), pm = g.map(r => r[mkt]), pd = g.map(r => r[mdl]);

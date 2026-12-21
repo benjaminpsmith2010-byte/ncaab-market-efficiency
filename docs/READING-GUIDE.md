@@ -42,6 +42,18 @@ Tests whether college basketball lines get more accurate when more betting marke
 
 The best-known paper on why the favorite–longshot bias exists at all. Read the introduction and conclusion. It gives you the "why it matters" framing for RQ2: if the bias is partly an artifact of how probabilities are computed, the debate about its causes has to account for that.
 
+## 11. Borghesi (2015), "Informed traders and balanced books," *Journal of Prediction Markets* 9(2)
+
+Another paper by Rick, and the closest one to the line-move question. According to its abstract, it uses prices from a betting exchange to study how NBA and NFL contracts move before the game, and finds that those moves predict later contract values. That points the other way from the pattern in your data, where big moves toward underdogs look too large. Read it before you email him, and look for how he measures a price move and what he compares it with.
+
+## 12. Moskowitz (2021), "Asset pricing and sports betting," *Journal of Finance* 76(6)
+
+The best-known paper on whether betting lines move too far. It covers professional leagues, not college basketball. In a 2013-era working version, about half of the open-to-close move in NBA spreads and totals was reversed by the game's result. The same measure in your moneyline data is about 9%, with too much noise to rule out zero. Look for how he separates overreaction from plain noise in prices.
+
+## 13. Krieger and Fodor (2013), "Price movements and the prevalence of informed traders," *Journal of Economics and Business* 68
+
+Line moves in college basketball specifically. The abstract says moves are more likely to reflect real information in low-profile games, the ones with no power-conference team. That gives you a split you could decide on in advance: do big moves overshoot more in high-profile games?
+
 ## What this reading changes
 
 After this reading, the honest way to describe RQ2 is: earlier work found a favorite–longshot bias in college basketball moneylines, and other work has argued that the method used to remove the margin matters; this project measures how much of the bias survives each method on 2023–2027 data and checks it on later games. That is a modest but real contribution, and it is much safer than claiming a discovery.

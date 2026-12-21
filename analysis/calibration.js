@@ -2,8 +2,8 @@
 // with how often the home team actually won. (descriptive only; a starting point
 // for the favorite-longshot question)
 // run: node analysis/calibration.js
-const { ok, allGames } = require('./lib.js');
-const g = allGames().all.filter(r => r.home_win != null && ok(r.p_market_close_home));
+const { ok, allGames, usableClose } = require('./lib.js');
+const g = allGames().all.filter(r => r.home_win != null && ok(r.p_market_close_home) && usableClose(r));
 console.log(`${g.length} games with a closing line and a result\n`);
 console.log('market says   games   home won   avg market');
 for (let lo = 0; lo < 1; lo += 0.1) {

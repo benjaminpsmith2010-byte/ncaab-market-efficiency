@@ -24,6 +24,20 @@ jobs:
             curl -fsSL "$base/$f" -o "data/$f.new" && mv "data/$f.new" "data/$f" || echo "could not fetch $f, keeping the old copy"
           done
       - run: node analysis/score.js
+      - name: open an issue if Edge Desk has stopped updating
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pulled=$(curl -fsSL https://raw.githubusercontent.com/benjaminpsmith2010-byte/Edge-Desk/main/js/data.js | grep -o '"pulled":"[^"]*"' | cut -d'"' -f4)
+          hours=$(( ( $(date -u +%s) - $(date -u -d "$pulled" +%s) ) / 3600 ))
+          title="Edge Desk has stopped updating"
+          open=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          echo "last refresh $pulled, $hours hours ago"
+          if [ "$hours" -ge 20 ]; then
+            if [ -z "$open" ]; then gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "Last refresh: $pulled ($hours hours ago)."; fi
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --repo "$GITHUB_REPOSITORY" --comment "Updating again."
+          fi
       - name: commit
         run: |
           git add data

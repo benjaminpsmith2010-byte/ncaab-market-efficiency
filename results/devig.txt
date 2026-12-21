@@ -1,21 +1,21 @@
-17211 games with closing moneylines
+17155 games with closing moneylines
 
 Heavy favourites (90%+ by each method), all seasons:
-  proportional  n=2614  expected 94.0%  won 96.4%  gap 2.5 pts  z=5.32  | Brier 0.17322
-  additive      n=3190  expected 94.7%  won 95.5%  gap 0.8 pts  z=2.00  | Brier 0.17303
-  power         n=3456  expected 95.5%  won 95.2%  gap -0.3 pts  z=-0.86  | Brier 0.17304
-  shin          n=3190  expected 94.7%  won 95.5%  gap 0.8 pts  z=2.00  | Brier 0.17303
+  proportional  n=2565  expected 93.9%  won 96.4%  gap 2.5 pts  z=5.22  | Brier 0.17377
+  additive      n=3140  expected 94.6%  won 95.4%  gap 0.8 pts  z=1.92  | Brier 0.17358
+  power         n=3404  expected 95.4%  won 95.1%  gap -0.3 pts  z=-0.92  | Brier 0.17359
+  shin          n=3140  expected 94.6%  won 95.4%  gap 0.8 pts  z=1.92  | Brier 0.17358
 
 By season (shin / power):
-  2023-24           shin: 94.4% -> 94.4% (z=0.02)   power: 95.1% -> 94.4% (z=-1.00)
-  2024-25           shin: 94.5% -> 95.6% (z=1.49)   power: 95.4% -> 95.0% (z=-0.62)
-  2025-26           shin: 94.7% -> 95.5% (z=1.15)   power: 95.5% -> 95.2% (z=-0.48)
-  2026-27 (so far)  shin: 95.8% -> 97.3% (z=1.63)   power: 96.5% -> 97.2% (z=0.89)
+  2023-24           shin: 94.3% -> 94.3% (z=-0.04)   power: 95.0% -> 94.3% (z=-1.04)
+  2024-25           shin: 94.5% -> 95.6% (z=1.49)   power: 95.4% -> 95.0% (z=-0.63)
+  2025-26           shin: 94.6% -> 95.4% (z=1.07)   power: 95.4% -> 95.0% (z=-0.54)
+  2026-27 (so far)  shin: 95.7% -> 97.3% (z=1.61)   power: 96.5% -> 97.2% (z=0.89)
 
 Calibration by favourite probability, shin method, all seasons:
   50.0%-60.0%  n= 4094  expected 55.0%  won 54.2%  z=-1.01
   60.0%-70.0%  n= 3822  expected 64.8%  won 64.2%  z=-0.72
-  70.0%-80.0%  n= 3269  expected 74.9%  won 75.3%  z=0.56
-  80.0%-90.0%  n= 2836  expected 85.0%  won 85.4%  z=0.55
-  90.0%-95.0%  n= 1637  expected 92.5%  won 93.1%  z=0.92
-  95.0%-100.0%  n= 1553  expected 97.0%  won 98.0%  z=2.29
+  70.0%-80.0%  n= 3266  expected 74.9%  won 75.3%  z=0.53
+  80.0%-90.0%  n= 2833  expected 85.0%  won 85.4%  z=0.53
+  90.0%-95.0%  n= 1636  expected 92.5%  won 93.1%  z=0.91
+  95.0%-100.0%  n= 1504  expected 97.0%  won 97.9%  z=2.18

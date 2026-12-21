@@ -1,0 +1,22 @@
+Games where the pattern was found (moves over 0.5 log-odds)
+2023-24                        games= 164  gap= -2.49 pts  ±4.59  z=-1.06
+2024-25                        games= 237  gap= -3.75 pts  ±3.95  z=-1.86
+2025-26                        games= 254  gap= -2.31 pts  ±4.07  z=-1.12
+2026-27 through Dec 10         games=  89  gap= -4.03 pts  ±6.34  z=-1.25
+All                            games= 744  gap= -3.02 pts  ±2.26  z=-2.62
+  moved toward the underdog    games= 311  gap= -6.99 pts  ±3.69  z=-3.71
+  moved toward the favorite    games= 433  gap= -0.16 pts  ±2.84  z=-0.11
+
+Other cutoffs, same games
+  over 0.2                     games=5438  gap= -0.09 pts  ±1.03  z=-0.16
+  over 0.3                     games=2804  gap= -1.23 pts  ±1.37  z=-1.77
+  over 0.4                     games=1387  gap= -3.03 pts  ±1.79  z=-3.31
+  over 0.6                     games= 407  gap= -2.98 pts  ±2.91  z=-2.01
+  over 0.8                     games= 111  gap= -3.66 pts  ±5.01  z=-1.43
+
+Share of the move reversed by the result, all 17041 games: -0.089 (SE 0.094, clustered by day)
+
+New games, from Dec 22, 2026
+All                            games=   0
+  moved toward the underdog    games=   0
+  moved toward the favorite    games=   0

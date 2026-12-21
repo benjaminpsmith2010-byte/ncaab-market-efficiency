@@ -5,9 +5,8 @@
 //   power         raise both to the same power k so they add to 1 (takes more margin off longshots)
 //   shin          Shin (1993): assumes some bettors have inside information; also takes more off longshots
 // run: node analysis/devig.js
-const { readCSV } = require('./lib');
+const { readCSV, implied, usableClose } = require('./lib');
 
-const implied = a => { a = +a; return a > 0 ? 100 / (a + 100) : -a / (-a + 100); };
 const solve = (f, lo, hi) => { for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; } return (lo + hi) / 2; };
 
 const METHODS = {
@@ -26,10 +25,8 @@ const files = { '2023-24': 'history/ncaam-2024.csv', '2024-25': 'history/ncaam-2
 const games = [];
 for (const [season, f] of Object.entries(files))
   for (const r of readCSV(f))
-    if (r.close_away_ml != null && r.close_home_ml != null && r.home_win != null) {
-      const q = [implied(r.close_away_ml), implied(r.close_home_ml)];
-      if (q[0] + q[1] > 1 && q[0] + q[1] < 1.25) games.push({ season, q, home_win: r.home_win }); // skip broken lines
-    }
+    if (r.home_win != null && usableClose(r))
+      games.push({ season, q: [implied(r.close_away_ml), implied(r.close_home_ml)], home_win: r.home_win });
 
 const pct = x => (100 * x).toFixed(1) + '%';
 function check(g, method, lo = 0.9, hi = 1) {

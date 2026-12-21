@@ -30,6 +30,16 @@ const brier = (ps, ys) => ps.reduce((a, p, i) => a + (p - ys[i]) ** 2, 0) / ps.l
 const logloss = (ps, ys) => -ps.reduce((a, p, i) => a + Math.log(ys[i] ? p : 1 - p), 0) / ps.length;
 const ok = p => p != null && p > 0 && p < 1;
 
+// which closing lines count. one rule for every script (the same one the pre-registration states):
+// drop model projections and in-game prices, and lines whose two sides sum to <= 100% or > 125%
+const NOT_A_BOOK = /accuscore|numberfire|live odds/i;
+const implied = ml => { const a = +ml; return a > 0 ? 100 / (a + 100) : -a / (-a + 100); };
+function usableClose(r) {
+  if (r.close_away_ml == null || r.close_home_ml == null || NOT_A_BOOK.test(r.close_book || '')) return false;
+  const s = implied(r.close_away_ml) + implied(r.close_home_ml);
+  return s > 1 && s <= 1.25;
+}
+
 // every game: backfill first, then live games not already in it
 function allGames() {
   const back = readCSV('backfill.csv'), live = readCSV('forecast-log.csv');
@@ -37,4 +47,4 @@ function allGames() {
   return { back, live, all: back.concat(live.filter(r => !seen.has(String(r.game_id)))) };
 }
 
-module.exports = { readCSV, logit, logistic, blend, brier, logloss, ok, allGames };
+module.exports = { readCSV, logit, logistic, blend, brier, logloss, ok, allGames, NOT_A_BOOK, implied, usableClose };

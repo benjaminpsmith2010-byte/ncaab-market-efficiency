@@ -1,0 +1,9 @@
+Share of games with no closing moneyline
+season    Nov     Dec     Jan 1-Feb 14   Feb 15 on
+2023-24   19.2%   18.2%   1.0%           0.1%    
+2024-25   23.6%   23.4%   0.7%           0.0%    
+2025-26   26.7%   24.4%   0.8%           0.4%    
+
+Live log: 103 of 480 finished games have no closing moneyline
+  against a non-Division I opponent: 78
+  both Division I: 25, smallest spread 30.5

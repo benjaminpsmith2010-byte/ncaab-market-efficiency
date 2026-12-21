@@ -19,6 +19,8 @@ const steps = [
   ['v2-freeze', 'analysis/v2-freeze.js'],     // writes model/v2.json
   ['v2-markets', 'analysis/v2-markets.js'],   // spread and money tests
   ['rq2-robust', 'analysis/rq2-robust.js'],   // sub-question 3: same games, calibration slopes
+  ['coverage', 'analysis/coverage.js'],       // which games have no closing line
+  ['line-moves', 'analysis/line-moves.js'],   // exploratory: do big moves go too far?
   ['test-a-dry', 'analysis/test-a.js --dry-run'], // Test A plumbing on a training season (the real run is once, after Feb 14)
 ];
 const root = path.join(__dirname, '..'), out = path.join(root, 'results');
