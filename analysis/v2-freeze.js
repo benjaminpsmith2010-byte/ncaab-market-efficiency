@@ -41,7 +41,15 @@ const out = {
   blend_market_weight: best.w,
   note: 'p_v2 = logistic(sum(w_j * z_j)), z = standardized features (z_0 = 1). blend = logistic(w*logit(market) + (1-w)*logit(p_v2)). margin_v2 = sum(margin_w_j * z_j) points, home minus away.',
 };
-fs.mkdirSync(path.join(__dirname, '..', 'model'), { recursive: true });
-fs.writeFileSync(path.join(__dirname, '..', 'model', 'v2.json'), JSON.stringify(out, null, 1));
-console.log(`V2 fit on ${rows.length} training games. blend weight (market) = ${best.w}. wrote model/v2.json`);
+// model/v2.json is FROZEN (Dec 20, 2026). this script no longer overwrites it: it refits and checks the
+// frozen file reproduces exactly (every weight equal). pass --write only to create it from scratch.
+const FROZEN = path.join(__dirname, '..', 'model', 'v2.json');
+if (process.argv.includes('--write') && !fs.existsSync(FROZEN)) { fs.mkdirSync(path.dirname(FROZEN), { recursive: true }); fs.writeFileSync(FROZEN, JSON.stringify(out, null, 1)); }
+else {
+  const f = JSON.parse(fs.readFileSync(FROZEN, 'utf8')), same = (a, b) => a.length === b.length && a.every((x, i) => Math.abs(x - b[i]) < 1e-12);
+  const ok = same(f.weights, out.weights) && same(f.mu, out.mu) && same(f.sd, out.sd) && same(f.margin_weights, out.margin_weights) && f.blend_market_weight === out.blend_market_weight;
+  console.log(ok ? `reproduces the frozen model/v2.json exactly (frozen ${f.frozen_on})` : 'DOES NOT match the frozen model/v2.json');
+  if (!ok) process.exitCode = 1;
+}
+console.log(`V2 fit on ${rows.length} training games. blend weight (market) = ${best.w}.`);
 console.log('weights: ' + ['intercept', ...FEATS].map((n, j) => `${n} ${M.w[j] >= 0 ? '+' : ''}${M.w[j].toFixed(3)}`).join(' · '));
