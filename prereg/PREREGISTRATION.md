@@ -20,12 +20,14 @@ Items marked **[decide]** are still open.
 - V1 (records only, k = 10, home edge 0.40) keeps running unchanged as a baseline.
 - ESPN's published pre-game probability is **not** part of V2. It is analyzed separately as exploratory.
 
-## 3. Two tests
+## 3. Three tests
 **Test A — historical holdout: the 2025–26 season.** About 5,500 games with a usable closing line. No model was fit, tuned or scored on this season before the freeze. Descriptive market statistics for 2025–26 (market Brier, calibration, favorite–longshot gap, spread cover rates) were looked at while building the dataset; no V2 or V1-variant forecast was scored on it. Every scoring run of the holdout is logged in `journal/holdout-log.md`.
 
 **Test B — live: Feb 15, 2027 through the end of the 2027 NCAA tournament.** V2 forecasts are saved before tipoff by the Edge Desk pipeline (four refreshes a day) and frozen when the game starts: columns `p_v2_home` and `p_v2_blend_close_home` in `data/forecast-log.csv`, with every input in `data/v2-features.csv`. Live logging started Dec 20, 2026, using the same feature code as this repo (checked: identical features on all 12,535 training games). Games before Feb 15 are a pilot that tests the pipeline and are never pooled into Test B. The scoring script, `analysis/test-b.js`, was written before any test game was played.
 
-Both tests are run once, after the freeze, with exactly the frozen V2. Both are reported whatever they show.
+**Test C — replication: the full 2027–28 season** (regular season and 2028 tournament). The same frozen V2, the same blend weight and the same rules, logged live by the same pipeline. Elo and ratings carry over from 2026–27 exactly as the model specifies; no weight is refit. Results from early-season games may be reported before the season ends (e.g., for an application deadline), but are labeled interim; the Test C result is the full season.
+
+All three tests use exactly the frozen V2 and are reported whatever they show. Tests B and C are also reported pooled, as the full out-of-sample record of V2.
 
 ## 4. Sample rules (both tests)
 - Included: men's Division I games (ESPN group 50) with a closing moneyline, a V2 forecast and a final score.
@@ -34,11 +36,11 @@ Both tests are run once, after the freeze, with exactly the frozen V2. Both are 
 
 ## 5. Primary hypothesis and test
 - **H1:** the blend has a lower Brier score than the market alone.
-- Statistic: per-game paired difference in squared error (blend − market). Two-sided test at the 5% level with a 95% confidence interval, computed separately for Test A and Test B, and for the two pooled.
+- Statistic: per-game paired difference in squared error (blend − market). Two-sided test at the 5% level with a 95% confidence interval, computed separately for Tests A, B and C, and for all of them pooled.
 - Reading: if the interval is entirely below zero (blend better), V2 adds information; if it includes zero, the data cannot tell; if it is entirely above zero, the blend is worse.
 
 ## 6. Expected result and power
-On the training seasons, the blend improved on the market by +0.00024 and +0.00013 (Brier), neither significant. With about 5,500 games, Test A can reliably detect a gain of roughly 0.0006 or more; Test B, with about 2,000–2,500 games, roughly 0.001. **A gain the size seen in training will most likely not be statistically detectable**, and I expect H1 to be unsupported or inconclusive. That outcome would still be informative: it bounds how much public information the closing line leaves out.
+On the training seasons, the blend improved on the market by +0.00024 and +0.00013 (Brier), neither significant. With about 5,500 games, Test A can reliably detect a gain of roughly 0.0006 or more; Test B, with about 2,000–2,500 games, roughly 0.001; Test C, with about 5,500 games, roughly 0.0006, and B + C pooled roughly 0.0005. **A gain the size seen in training will most likely not be statistically detectable**, and I expect H1 to be unsupported or inconclusive. That outcome would still be informative: it bounds how much public information the closing line leaves out.
 
 ## 7. Secondary tests
 - **RQ2:** for 90%+ favorites, observed win rate minus mean implied probability, with a z-test, under Shin, power and proportional.

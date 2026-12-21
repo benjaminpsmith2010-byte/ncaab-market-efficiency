@@ -1,4 +1,4 @@
-// Test B (pre-registered): live games from Feb 15, 2027. written Dec 20, 2026, before any test game.
+// Tests B and C (pre-registered): live games from Feb 15, 2027 through the 2027-28 season (Test C added Dec 20, 2026). written Dec 20, 2026, before any test game.
 // reads data/forecast-log.csv (copy it from Edge Desk: data/forecast-log.csv).
 // H1: blend (0.80 closing market + 0.20 V2, log-odds) has a lower Brier score than the closing market.
 // games before Feb 15 are the pilot and are reported separately, never pooled into the test.
@@ -24,4 +24,6 @@ function test(label, R) {
   console.log('  ' + (mean - h > 0 ? 'blend beats the market (H1 supported)' : mean + h < 0 ? 'blend is worse than the market' : 'cannot tell apart (inconclusive)'));
 }
 test('pilot (before Feb 15, not part of the test)', rows.filter(r => r.tipoff_utc < START));
-test('TEST B (from Feb 15, 2027)', rows.filter(r => r.tipoff_utc >= START));
+test('TEST B (Feb 15, 2027 to the end of the 2026-27 season)', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2027-07-01'));
+test('TEST C (all of 2027-28)', rows.filter(r => r.tipoff_utc >= '2027-07-01' && r.tipoff_utc < '2028-07-01'));
+test('B + C pooled', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2028-07-01'));

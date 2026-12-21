@@ -10,3 +10,5 @@
 - Copied the V2 feature code into Edge Desk (scripts/v2.js). Checked: identical features to analysis/v2-rich.js on all 12,535 training games; the "upcoming game" path matches the historical path exactly on 326 games across 4 test days.
 - Each refresh now collects box scores for newly finished games, then forecasts every upcoming game. First run: 71 games forecast; 463 box scores added.
 - analysis/test-b.js written now, before any test game. Pilot (before Feb 15) reported separately.
+
+- Added Test C (Dec 20): frozen V2 on all of 2027-28, pre-registered before any 2027-28 game. Power: B+C pooled detects ~0.0005.
