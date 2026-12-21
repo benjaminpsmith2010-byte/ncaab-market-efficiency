@@ -28,6 +28,8 @@ Status: **draft**. It will be frozen by **February 14, 2027** as the GitHub rele
 
 All three tests use exactly the frozen V2 and are reported whatever they show. Tests B and C are also reported pooled, as the full out-of-sample record of V2.
 
+**What can still change before the freeze.** V2 itself (features, weights, blend weight) does not change between Dec 20, 2026 and the freeze, whatever the pilot games show. Only this written plan can still be edited, and every edit after Dec 20 is listed in the journal with its reason.
+
 ## 4. Sample rules (both tests)
 - Included: men's Division I games (ESPN group 50) with a closing moneyline, a V2 forecast and a final score.
 - Excluded, decided in advance: closing lines whose two implied probabilities sum to ≤ 100% or > 125%; lines from non-sportsbook sources (model projections, in-game prices); canceled and postponed games.
