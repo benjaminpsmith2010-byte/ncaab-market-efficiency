@@ -41,7 +41,7 @@ Live forecasts are saved before tipoff, and the commit history of `data/` shows 
 
 ## AI use
 
-AI coding tools (Claude) helped build the data collection, analysis scripts and editing. The research question, model decisions, interpretation and writing are the author's, and each is recorded in `journal/`.
+Claude (Anthropic) wrote the data collection and analysis code, ran the analyses, and proposed much of the study design, including the features in V2 and the test plan. The question and the save-and-score design came from Prof. Rick Borghesi's suggestion. The paper's text is written by the author. Who did what, step by step, is in [`docs/AI-USE.md`](docs/AI-USE.md).
 
 ## Past seasons
 `data/history/` holds 2023-24, 2024-25 and 2025-26 (opening + closing lines, pre-game records, model forecast, result), rebuilt with Edge Desk's backfill script. `node analysis/history.js` scores every season and checks heavy favourites.
@@ -65,6 +65,7 @@ Reruns every analysis on the training data and saves the output to `results/`. A
 - `analysis/coverage.js` — which games have no closing line
 - `analysis/line-moves.js` — exploratory: do big line moves go too far?
 - `prereg/PROPOSED-EDITS.md` — edits made to the plan on Dec 21, with reasons
+- `analysis/primary.js`, `analysis/secondary.js` — the main result and the supporting tests on Test B (run once in April 2027)
 - `test/analysis.test.js` — checks that run on every push
 - `paper/main.tex` — paper outline (section prompts only)
 - `docs/READING-GUIDE.md` — papers to read, in order

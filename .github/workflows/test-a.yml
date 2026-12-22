@@ -1,0 +1,35 @@
+name: Test A (one look, when the plan is frozen)
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: { group: one-look, cancel-in-progress: false }
+
+jobs:
+  test-a:
+    if: github.event.release.tag_name == 'prereg-v2'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node test/analysis.test.js
+      # refuses before Feb 14, 2027, and refuses a second time
+      - run: node analysis/test-a.js --the-one-look | tee results/test-a.txt
+        shell: bash
+      - name: save the result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "research-bot"
+          git config user.email "research-bot@users.noreply.github.com"
+          git add results/test-a.txt results/test-a.json journal/holdout-log.md
+          git commit -m "Test A result"
+          git pull --rebase && git push
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Test A is in" --body-file results/test-a.txt

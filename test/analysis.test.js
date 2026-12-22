@@ -16,6 +16,11 @@ near(reversal([{ dp: 0.1, res: -0.05, day: 'a' }, { dp: -0.2, res: 0.1, day: 'b'
 // pooling two parts gives the same answer as one list
 const { tally, pool } = require('../analysis/primary'), xs = [0.1, -0.2, 0.05, 0.3, -0.1], whole = pool([tally(xs)]), halves = pool([tally(xs.slice(0, 2)), tally(xs.slice(2))]);
 near(whole.mean, 0.03); near(whole.sd, Math.sqrt(0.1525 - 5 * 0.03 ** 2) / 2); near(whole.lo, halves.lo); near(whole.hi, halves.hi);
+// secondary tests: the three margin methods agree with the script that made the published numbers, and spreads grade correctly
+const S = require('../analysis/secondary'), q0 = [implied('+130'), implied('-150')], tot = q0[0] + q0[1];
+near(S.METHODS.proportional(q0), q0[1] / tot); near(S.METHODS.shin(q0), fairHome(r(), 'close'));
+near(S.METHODS.power(q0) + S.METHODS.power([q0[1], q0[0]]), 1, 1e-6);
+assert.strictEqual(S.cover(8, -5, 10), 1); assert.strictEqual(S.cover(8, -5, 3), 0); assert.strictEqual(S.cover(2, -5, 3), 1); assert.strictEqual(S.cover(8, -5, 5), null);
 // V2 is frozen: this is the file from Dec 20, 2026
 assert.strictEqual(crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, '../model/v2.json'))).digest('hex'),
   '884e9b6bfd15d1f28d29948aa421d6ebe5f9a678cb7cc5263981a230af97f136');

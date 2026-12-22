@@ -1,0 +1,46 @@
+name: primary result (once, after the 2027 final)
+
+on:
+  schedule:
+    - cron: '17 15 8-12 4 *'   # Apr 8 to 12; stops after the first success
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: { group: primary, cancel-in-progress: false }
+
+jobs:
+  primary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - id: check
+        run: if [ -f results/primary.txt ]; then echo "already run"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: newest forecast log
+        if: steps.check.outputs.go == 'yes'
+        run: curl -fsSL https://raw.githubusercontent.com/benjaminpsmith2010-byte/Edge-Desk/main/data/forecast-log.csv -o data/forecast-log.csv
+      - name: run it
+        if: steps.check.outputs.go == 'yes'
+        shell: bash
+        run: |
+          node test/analysis.test.js
+          node analysis/primary.js > /tmp/primary.txt || { cat /tmp/primary.txt; exit 1; }
+          mv /tmp/primary.txt results/primary.txt
+          node analysis/test-b.js > results/test-b.txt
+          node analysis/secondary.js > results/secondary.txt
+          cat results/primary.txt
+      - name: save the result
+        if: steps.check.outputs.go == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "research-bot"
+          git config user.email "research-bot@users.noreply.github.com"
+          git add results data/forecast-log.csv
+          git commit -m "primary result: Tests A and B pooled"
+          git pull --rebase && git push
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "The primary result is in" --body-file results/primary.txt
