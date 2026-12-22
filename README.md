@@ -1,6 +1,6 @@
 # Does a record-based model know anything the betting market doesn't?
 
-**Ben Smith, Georgetown Prep.** Men's college basketball (NCAA Division I), 2026-27 season.
+**A research project by Ben Smith, Georgetown Prep.** Men's college basketball (NCAA Division I), 2026-27 season.
 
 ## Question
 
@@ -41,7 +41,7 @@ Live forecasts are saved before tipoff, and the commit history of `data/` shows 
 
 ## AI use
 
-Claude (Anthropic) wrote the data collection and analysis code, ran the analyses, and proposed much of the study design, including the features in V2 and the test plan. The question and the save-and-score design came from Prof. Rick Borghesi's suggestion. The paper's text is written by the author. Who did what, step by step, is in [`docs/AI-USE.md`](docs/AI-USE.md).
+This project uses AI (Claude) for code, analysis and study design. The paper is written by the author and includes a full AI statement. The question was suggested by Prof. Rick Borghesi.
 
 ## Past seasons
 `data/history/` holds 2023-24, 2024-25 and 2025-26 (opening + closing lines, pre-game records, model forecast, result), rebuilt with Edge Desk's backfill script. `node analysis/history.js` scores every season and checks heavy favourites.
