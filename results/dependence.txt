@@ -1,0 +1,61 @@
+(1) RELATED GAMES · 17562 games
+
+V1 blend minus market, Brier (positive = blend worse)
+  all seasons: n=17562, mean +0.00156
+     independent games  95% CI [+0.00112, +0.00201]  z=6.86  (SE x1.00)
+     sharing a team     95% CI [+0.00112, +0.00200]  z=6.96  (SE x0.99)
+     same day           95% CI [+0.00111, +0.00201]  z=6.79  (SE x1.01)
+     team or day        95% CI [+0.00112, +0.00201]  z=6.88  (SE x1.00)
+
+opening minus closing line, Brier (positive = closing better)
+  all seasons: n=17561, mean +0.00119
+     independent games  95% CI [+0.00068, +0.00170]  z=4.55  (SE x1.00)
+     sharing a team     95% CI [+0.00068, +0.00169]  z=4.59  (SE x0.99)
+     same day           95% CI [+0.00067, +0.00170]  z=4.51  (SE x1.01)
+     team or day        95% CI [+0.00068, +0.00170]  z=4.55  (SE x1.00)
+
+V2 blend minus market, Brier, training seasons (negative = blend better)
+  2023-24 and 2024-25: n=10037, mean −0.00019
+     independent games  95% CI [−0.00060, +0.00022]  z=-0.91  (SE x1.00)
+     sharing a team     95% CI [−0.00059, +0.00021]  z=-0.93  (SE x0.98)
+     same day           95% CI [−0.00062, +0.00024]  z=-0.87  (SE x1.05)
+     team or day        95% CI [−0.00061, +0.00023]  z=-0.89  (SE x1.02)
+
+90%+ favorites, actual minus implied win rate (points)
+  proportional: n=2652, mean +2.43
+     independent games  95% CI [+1.72, +3.13]  z=6.74  (SE x1.00)
+     sharing a team     95% CI [+1.71, +3.14]  z=6.63  (SE x1.02)
+     same day           95% CI [+1.72, +3.13]  z=6.72  (SE x1.00)
+     team or day        95% CI [+1.71, +3.15]  z=6.61  (SE x1.02)
+  shin: n=3240, mean +0.77
+     independent games  95% CI [+0.05, +1.48]  z=2.11  (SE x1.00)
+     sharing a team     95% CI [+0.05, +1.49]  z=2.09  (SE x1.01)
+     same day           95% CI [+0.05, +1.49]  z=2.09  (SE x1.01)
+     team or day        95% CI [+0.04, +1.49]  z=2.07  (SE x1.02)
+  power: n=3509, mean −0.30
+     independent games  95% CI [−1.01, +0.40]  z=-0.84  (SE x1.00)
+     sharing a team     95% CI [−1.00, +0.39]  z=-0.85  (SE x0.99)
+     same day           95% CI [−1.02, +0.41]  z=-0.84  (SE x1.01)
+     team or day        95% CI [−1.01, +0.40]  z=-0.84  (SE x1.00)
+
+calibration slope (1 = honest prices)
+  proportional  1.181  z against 1: independent 6.38, team or day 6.32
+  shin          1.077  z against 1: independent 2.90, team or day 2.86
+  power         0.994  z against 1: independent -0.25, team or day -0.24
+
+(2) ONE SPORTSBOOK AT A TIME
+  DraftKings · 6651 games · 2024, 2026, 2027
+     V1 blend − market 0.00139 [0.00070, 0.00209] · open − close 0.00122 [0.00043, 0.00201]
+     slopes proportional 1.21 (z 5.1) · shin 1.11 (z 2.9) · power 1.04 (z 1.1)
+  ESPNBET · 6644 games · 2024, 2025, 2026
+     V1 blend − market 0.00179 [0.00103, 0.00255] · open − close 0.00157 [0.00066, 0.00248]
+     V2 blend − market (training, 5756) -0.00026 [-0.00078, 0.00026]
+     slopes proportional 1.20 (z 4.1) · shin 1.08 (z 1.8) · power 0.99 (z -0.3)
+  Betfair · 3107 games · 2024
+     V1 blend − market 0.00170 [0.00065, 0.00274] · open − close 0.00101 [-0.00008, 0.00210]
+     V2 blend − market (training, 3107) 0.00012 [-0.00062, 0.00086]
+     slopes proportional 1.08 (z 1.3) · shin 1.00 (z -0.0) · power 0.92 (z -1.2)
+  CaesarsSportsbook(Colorado) · 1155 games · 2024
+     V1 blend − market 0.00095 [-0.00098, 0.00288] · open − close -0.00069 [-0.00195, 0.00056]
+     V2 blend − market (training, 1155) -0.00070 [-0.00247, 0.00107]
+     slopes proportional 1.16 (z 1.5) · shin 1.05 (z 0.5) · power 0.97 (z -0.3)
