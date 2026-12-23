@@ -66,6 +66,7 @@ Reruns every analysis on the training data and saves the output to `results/`. A
 - `analysis/line-moves.js` — exploratory: do big line moves go too far?
 - `prereg/PROPOSED-EDITS.md` — edits made to the plan on Dec 21, with reasons
 - `analysis/primary.js`, `analysis/secondary.js` — the main result and the supporting tests on Test B (run once in April 2027)
+- `analysis/primary-robust.js`, `analysis/dependence.js` — robustness: related games, one sportsbook at a time
 - `test/analysis.test.js` — checks that run on every push
 - `paper/main.tex` — paper outline (section prompts only)
 - `docs/READING-GUIDE.md` — papers to read, in order

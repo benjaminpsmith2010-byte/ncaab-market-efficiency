@@ -29,7 +29,7 @@ jobs:
         run: |
           git config user.name "research-bot"
           git config user.email "research-bot@users.noreply.github.com"
-          git add results/test-a.txt results/test-a.json journal/holdout-log.md
+          git add results/test-a.txt results/test-a.json results/test-a-games.json journal/holdout-log.md
           git commit -m "Test A result"
           git pull --rebase && git push
           gh issue create --repo "$GITHUB_REPOSITORY" --title "Test A is in" --body-file results/test-a.txt

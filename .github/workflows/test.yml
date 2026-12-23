@@ -17,4 +17,5 @@ jobs:
       - run: node test/analysis.test.js
       - run: node analysis/test-a.js --dry-run
       - run: node analysis/primary.js --dry-run
+      - run: node analysis/primary-robust.js --dry-run
       - run: node analysis/secondary.js --pilot

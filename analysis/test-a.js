@@ -41,6 +41,10 @@ console.log(out);
 // what analysis/primary.js needs to pool this with Test B
 fs.writeFileSync(path.join(__dirname, '..', 'results', real ? 'test-a.json' : 'test-a-dry.json'),
   JSON.stringify({ n: d.length, sum: d.reduce((a, x) => a + x, 0), sumsq: d.reduce((a, x) => a + x * x, 0) }) + '\n');
+// per-game results for analysis/primary-robust.js (added Dec 22, 2026; the scoring above did not change)
+const { bookOf, day } = require('./dependence'), info = new Map(require('./lib').readCSV(`history/${seasons[target]}.csv`).map(r => [String(r.game_id), r]));
+fs.writeFileSync(path.join(__dirname, '..', 'results', real ? 'test-a-games.json' : 'test-a-dry-games.json'),
+  JSON.stringify(rows.map((r, i) => { const g = info.get(String(r.game_id)); return { d: d[i], season: g.season, home_id: g.home_id, away_id: g.away_id, day: day(g.tipoff_utc), book: bookOf(g.close_book) }; })) + '\n');
 if (real) {
   const commit = execSync('git rev-parse --short HEAD').toString().trim();
   fs.appendFileSync(LOG, `\n## TEST A — ${new Date().toISOString().slice(0, 16)}Z, commit ${commit}\n\nCommand: node analysis/test-a.js --the-one-look\n\n\`\`\`\n${out}\n\`\`\`\n`);

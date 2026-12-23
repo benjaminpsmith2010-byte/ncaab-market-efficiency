@@ -40,6 +40,9 @@ function slope(G, m, robust) {
   const M = meat(G, infl); return { b, plain: Math.sqrt(M.plain), both: Math.sqrt(M.both) };
 }
 
+module.exports = { meat, bookOf, day };
+if (require.main !== module) return;
+
 const past = ['ncaam-2024', 'ncaam-2025', 'ncaam-2026'].flatMap(n => readCSV(`history/${n}.csv`));
 const G = past.concat(allGames().all).filter(r => r.league === 'ncaam' && r.home_win != null && usableClose(r) && r.p_market_close_home != null)
   .map(r => ({ ...r, day: day(r.tipoff_utc), book: bookOf(r.close_book), q: [implied(r.close_away_ml), implied(r.close_home_ml)] }));

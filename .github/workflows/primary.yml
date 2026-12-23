@@ -32,6 +32,7 @@ jobs:
           mv /tmp/primary.txt results/primary.txt
           node analysis/test-b.js > results/test-b.txt
           node analysis/secondary.js > results/secondary.txt
+          node analysis/primary-robust.js > results/primary-robust.txt
           cat results/primary.txt
       - name: save the result
         if: steps.check.outputs.go == 'yes'
