@@ -10,4 +10,4 @@ A DOI is a permanent ID for the code and data, so the paper can cite an exact, f
 
 Every later GitHub release (e.g. `paper-v1` when you submit) gets its own DOI automatically.
 
-Before step 3, decide on a license (MIT for the code and CC BY 4.0 for the data are common). That's your call; without one, others can read but not legally reuse it.
+License: chosen Dec 23, 2026. MIT for the code, CC BY 4.0 for the data, model and results (see the README).

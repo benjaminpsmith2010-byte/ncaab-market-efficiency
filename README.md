@@ -71,3 +71,8 @@ Reruns every analysis on the training data and saves the output to `results/`. A
 - `paper/main.tex` — paper outline (section prompts only)
 - `docs/READING-GUIDE.md` — papers to read, in order
 - `docs/ZENODO.md`, `docs/MENTOR.md` — next steps
+
+## License
+- **Code** (`analysis/`, `test/`, `.github/`): MIT, see `LICENSE`.
+- **Data, model and results** (`data/`, `model/`, `results/`): CC BY 4.0, see `LICENSE-DATA`. Credit: Ben Smith, with a link to this repository. This covers the compiled dataset and the forecasts. Scores and odds originally come from ESPN and the sportsbooks it lists, and their own terms still apply to that source material.
+- **Everything else**, including the paper (`paper/`) and the plans and notes (`prereg/`, `journal/`, `docs/`): all rights reserved for now.

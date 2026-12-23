@@ -5,6 +5,7 @@ authors:
   - family-names: Smith
     given-names: Ben
 type: dataset
+license: CC-BY-4.0 # data, model and results; the code is MIT (see README)
 repository-code: "https://github.com/benjaminpsmith2010-byte/ncaab-market-efficiency"
 url: "https://bensmith-edgedesk.vercel.app/#research"
 date-released: 2026-12-10
