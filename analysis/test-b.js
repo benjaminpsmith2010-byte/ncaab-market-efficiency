@@ -1,12 +1,12 @@
-// Tests B and C (pre-registered): live games from Feb 15, 2027 through the 2027-28 season (Test C added Dec 20, 2026). written Dec 20, 2026, before any test game.
+// Tests B and C (pre-registered): live games from Jan 25, 2027 through the 2027-28 season (Test C added Dec 20, 2026). written Dec 20, 2026, before any test game. start date moved from Feb 15 on Dec 24, 2026, before any of those games.
 // reads data/forecast-log.csv (copy it from Edge Desk: data/forecast-log.csv).
 // H1: blend (0.80 closing market + 0.20 V2, log-odds) has a lower Brier score than the closing market.
-// games before Feb 15 are the pilot and are reported separately, never pooled into the test.
+// games before Jan 25 are the pilot and are reported separately, never pooled into the test.
 //
 // run: node analysis/test-b.js
 
 const { readCSV, brier } = require('./lib');
-const START = '2027-02-15';
+const START = '2027-01-25';
 // same exclusions as training: implied probabilities must sum to more than 100% and at most 125%
 const implied = a => { a = +a; return a > 0 ? 100 / (a + 100) : -a / (-a + 100); };
 const okLine = r => { const s = implied(r.close_away_ml) + implied(r.close_home_ml); return s > 1 && s <= 1.25; };
@@ -27,8 +27,8 @@ function test(label, R) {
   console.log('  ' + (mean - h > 0 ? 'blend beats the market (H1 supported)' : mean + h < 0 ? 'blend is worse than the market' : 'cannot tell apart (inconclusive)'));
 }
 if (require.main === module) {
-  test('pilot (before Feb 15, not part of the test)', rows.filter(r => r.tipoff_utc < START));
-  test('TEST B (Feb 15, 2027 to the end of the 2026-27 season)', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2027-07-01'));
+  test('pilot (before Jan 25, not part of the test)', rows.filter(r => r.tipoff_utc < START));
+  test('TEST B (Jan 25, 2027 to the end of the 2026-27 season)', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2027-07-01'));
   test('TEST C (all of 2027-28)', rows.filter(r => r.tipoff_utc >= '2027-07-01' && r.tipoff_utc < '2028-07-01'));
   test('B + C pooled', rows.filter(r => r.tipoff_utc >= START && r.tipoff_utc < '2028-07-01'));
 }

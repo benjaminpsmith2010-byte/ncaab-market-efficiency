@@ -30,8 +30,8 @@ node analysis/calibration.js  # market calibration table
 | date | milestone |
 |---|---|
 | Dec 2026 | data collection running; backfill of Nov 1 – Dec 8 games |
-| Feb 14, 2027 | model v2 frozen, pre-registration committed |
-| Feb 15 – early Apr 2027 | test period (games v2 has never seen) |
+| Jan 24, 2027 | pre-registration frozen (V2 itself frozen Dec 20, 2026) |
+| Jan 25 – early Apr 2027 | test period (games v2 has never seen) |
 | May 4, 2027 | full draft |
 | Jun 30, 2027 | final paper |
 
@@ -60,7 +60,7 @@ Reruns every analysis on the training data and saves the output to `results/`. A
 ## Key files
 - `prereg/PREREGISTRATION.md` — the plan: frozen V2, three tests, one primary result
 - `model/v2.json` — the frozen V2 model
-- `analysis/test-a.js`, `analysis/test-b.js` — the pre-registered tests (A: one look at 2025–26 after Feb 14; B and C: live games), written before any test game was scored
+- `analysis/test-a.js`, `analysis/test-b.js` — the pre-registered tests (A: one look at 2025–26 after the Jan 24 freeze; B and C: live games), written before any test game was scored
 - `analysis/rq2-robust.js` — sub-question 3 robustness
 - `analysis/coverage.js` — which games have no closing line
 - `analysis/line-moves.js` — exploratory: do big line moves go too far?

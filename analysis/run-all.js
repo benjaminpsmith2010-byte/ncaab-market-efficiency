@@ -22,7 +22,7 @@ const steps = [
   ['coverage', 'analysis/coverage.js'],       // which games have no closing line
   ['line-moves', 'analysis/line-moves.js'],   // exploratory: do big moves go too far?
   ['dependence', 'analysis/dependence.js'],   // related games + one sportsbook at a time
-  ['test-a-dry', 'analysis/test-a.js --dry-run'], // Test A plumbing on a training season (the real run is once, after Feb 14)
+  ['test-a-dry', 'analysis/test-a.js --dry-run'], // Test A plumbing on a training season (the real run is once, after the Jan 24 freeze)
   ['primary-dry', 'analysis/primary.js --dry-run'],
 ];
 const root = path.join(__dirname, '..'), out = path.join(root, 'results');

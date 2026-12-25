@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
       - run: node test/analysis.test.js
-      # refuses before Feb 14, 2027, and refuses a second time
+      # refuses before Jan 24, 2027, and refuses a second time
       - run: node analysis/test-a.js --the-one-look | tee results/test-a.txt
         shell: bash
       - name: save the result

@@ -1,9 +1,9 @@
 // SECONDARY TESTS on Test B games (pre-registration section 7). written Dec 21, 2026, before any Test B game.
 // run once with analysis/primary.js, after the 2027 final: node analysis/secondary.js
-// check the plumbing on the pilot games (Dec 20 to Feb 14, never part of a test): node analysis/secondary.js --pilot
+// check the plumbing on the pilot games (Dec 20 to Jan 24, never part of a test): node analysis/secondary.js --pilot
 const fs = require('fs'), path = require('path');
 const { readCSV, logit, blend, brier, ok, implied, usableClose, NOT_A_BOOK } = require('./lib');
-const START = '2027-02-15', END = '2027-07-01', pilot = process.argv.includes('--pilot');
+const START = '2027-01-25', END = '2027-07-01', pilot = process.argv.includes('--pilot');
 const W = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'model', 'v2.json'), 'utf8')).blend_market_weight;
 
 const mean = x => x.reduce((a, b) => a + b, 0) / x.length;

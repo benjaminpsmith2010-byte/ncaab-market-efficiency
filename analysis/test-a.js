@@ -19,7 +19,7 @@ const LOG = path.join(__dirname, '..', 'journal', 'holdout-log.md');
 const real = process.argv.includes('--the-one-look'), dry = process.argv.includes('--dry-run');
 if (real === dry) { console.log('pass exactly one of --the-one-look or --dry-run'); process.exit(1); }
 if (real) {
-  if (new Date() < new Date('2027-02-14T00:00:00Z')) { console.log('refusing: the pre-registration is not frozen yet (Feb 14, 2027)'); process.exit(1); }
+  if (new Date() < new Date('2027-01-24T00:00:00Z')) { console.log('refusing: the pre-registration is not frozen yet (Jan 24, 2027)'); process.exit(1); }
   if (/TEST A/.test(fs.readFileSync(LOG, 'utf8'))) { console.log('refusing: Test A has already been run (see journal/holdout-log.md)'); process.exit(1); }
 }
 const seasons = real ? ['ncaam-2024', 'ncaam-2025', 'ncaam-2026'] : ['ncaam-2024', 'ncaam-2025'];
